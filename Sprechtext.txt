@@ -1,0 +1,157 @@
+﻿Monitore, Displays & Grafikkarten
+Oleh und Illia · Sprechtext und Vorführhinweise
+
+Pfeiltasten zum Blättern, N für Notizen, Q für Quellen, G für Übersicht, F für Vollbild.
+Zeitangaben einschließlich kurzer Vorführungen. Hinweise in Klammern nicht vorlesen.
+
+PRÄSENTATION · 25 Folien
+
+OLEH · ca. 7 min 58 s
+
+1. Monitore, Displays & Grafikkarten · 15 s
+
+Wie kommt ein Foto auf den Bildschirm? Wir verfolgen ein einziges Motiv vom Pixel bis zur Grafikkarte und schauen dabei auch ins Innere der Geräte.
+(Mit „Präsentation starten“ die Gliederung öffnen.)
+
+2. Gliederung · 18 s
+
+Wir beginnen mit der sichtbaren Bildfläche. Dann untersuchen wir drei Techniken, vergleichen Monitore und verfolgen das Signal zurück zum Grafikprozessor. Zum Schluss planen wir die Ausstattung für zehn Arbeitsplätze bei FALKE.
+(Die Kapitelüberschriften führen direkt zum jeweiligen Abschnitt.)
+
+3. Display oder Monitor? · 35 s
+
+Was genau meinen wir, wenn wir auf den Bildschirm zeigen? Auf dem Display sehen wir das Foto. Zum vollständigen Monitor gehören auch die Elektronik, das Gehäuse, die Anschlüsse und gewöhnlich ein Standfuß.
+(Auf das Foto klicken, um das Display abzuheben. Den Standfuß anklicken und den Monitor drehen, um die Anschlüsse zu zeigen.)
+
+4. Vom Foto zum Pixel · 42 s
+
+Aus normalem Abstand wirkt die Landschaft wie eine zusammenhängende Fläche. Beim Vergrößern erkennen wir ein Raster. Jeder Punkt bekommt eigene Farbwerte. Bei unserem RGB-Beispiel mischen sich drei Lichtanteile. Rot und Grün zusammen ergeben Gelb. Erhöhen wir jetzt Blau, nähern wir uns Weiß.
+(Ins Foto klicken, einen Ausschnitt vergrößern und einen Pixel wählen. Gelb und Weiß zeigen. Dann zurück zum Bildausschnitt zoomen.)
+
+5. CRT, LCD und OLED · 25 s
+
+Alle drei Techniken zeigen farbige Punkte. Der wichtigste Unterschied ist die Lichtquelle. Bei CRT regt ein Elektronenstrahl eine Schicht an. LCD filtert Licht von hinten. Bei OLED entsteht Licht direkt im Pixel.
+(Nacheinander auf die Geräte zeigen. Mit der Bildröhre beginnen.)
+
+6. CRT · Die Bildröhre · 65 s
+
+Die Tiefe dieses alten Monitors hat einen Grund. Hinten erzeugen Elektronenkanonen drei Strahlen. Magnetfelder lenken sie zur gewünschten Stelle. Die Lochmaske sorgt dafür, dass jeder Strahl die passenden Farbpunkte trifft. Die Leuchtstoffe senden dort Licht aus. Das geschieht so schnell, dass wir ein vollständiges Bild wahrnehmen.
+(Seitlich drehen, den Monitor anklicken und „Funktionsweise“ starten. Den Strahl in Zeitlupe verfolgen.)
+
+7. LCD · Licht und Kristalle · 58 s
+
+LCD bedeutet Liquid Crystal Display. Eine LED-Beleuchtung liefert weißes Licht. Der erste Polfilter lässt eine Schwingungsrichtung durch. Über die Spannung verändern wir die Orientierung der Flüssigkristalle und damit die Polarisation. Ein zweiter Filter setzt das in Helligkeit um. Farbfilter wählen den roten, grünen oder blauen Anteil aus.
+(Die Schichten zeigen. In der Funktionsansicht die Spannung des TN-Beispiels verändern.)
+
+8. Drei LCD-Paneltypen · 25 s
+
+Alle drei Monitore zeigen dasselbe Foto. Achtet auf die Boote, den Wald und die Schatten. Die Simulation überzeichnet typische Unterschiede. Bei schrägem Blick können Farben auf TN blasser wirken. IPS hält die Farben meist stabiler. VA zeigt oft ein tieferes Schwarz. Je nach Modell und Einstellung kann das anders aussehen.
+(Die drei Fotos vergleichen. Einen Monitor anklicken, um den Aufbau seines Panels zu zeigen.)
+
+9. TN · Twisted Nematic · 37 s
+
+Bei TN bilden die Moleküle im Ausgangszustand eine verdrehte Struktur. Spannung richtet sie stärker am elektrischen Feld aus. Ein Vorteil vieler TN-Panels ist die schnelle Reaktion. Beim Blick von oben oder unten können Farben deutlich kippen.
+(Spannung ändern und den Blickwinkel vergrößern.)
+
+10. IPS · In-Plane Switching · 35 s
+
+Beim IPS-Panel drehen sich Moleküle überwiegend in der Ebene des Displays. Farben wirken auch dann recht stabil, wenn jemand neben uns steht. Bei dunklen Motiven kann jedoch ein hellerer Schimmer auffallen.
+(Den Blickwinkel wie bei TN einstellen.)
+
+11. VA · Vertical Alignment · 35 s
+
+Bei VA stehen die Moleküle ohne Spannung weitgehend senkrecht. Damit lässt sich Licht im dunklen Zustand gut blockieren. Einige dunkle Übergänge dauern länger. Das kann bei schnellen Bewegungen zu sichtbaren Spuren führen.
+(Von niedriger zu hoher Spannung wechseln.)
+
+12. OLED · Selbstleuchtende Pixel · 52 s
+
+Bei OLED wandeln organische Schichten elektrische Energie direkt in Licht um. Schwarze Bildpunkte bleiben aus. Das sehen wir beim Sternenhimmel besonders gut. Ein dauerhaft gleiches Symbol kann einzelne Bereiche stärker altern lassen. Unsere Simulation zeigt diesen Effekt absichtlich übertrieben.
+(Die Schichten zerlegen, die Sterne ausblenden und das Beispiel zum Einbrennen öffnen.)
+
+13. Bildqualität im Vergleich · 36 s
+
+Wir haben das Licht auf vier verschiedenen Wegen gesteuert. Entscheidend ist, was wir sehen möchten. Für die gemeinsame Arbeit ist der Blickwinkel wichtig. In dunklen Szenen fällt dagegen der Schwarzwert stärker auf. Welche Werte helfen uns nun beim Kauf?
+(Von der Seite vergleichen, dann auf die Nachtansicht schalten. Illia übernimmt.)
+
+ILLIA · ca. 10 min 25 s
+
+14. Diagonale, Auflösung und PPI · 53 s
+
+Bei zwei gleich großen Monitoren kann die Zahl der Pixel unterschiedlich sein. QHD liefert pro Achse ein Drittel mehr Pixel als Full HD. Dadurch passen bei gleicher Skalierung mehr Inhalte auf die Fläche. Wenn wir die Diagonale bei gleicher Auflösung vergrößern, wächst jeder Pixel.
+(27 Zoll festhalten, Full HD und QHD vergleichen. Danach die Größe ändern.)
+
+15. Bildrate und Bildwiederholrate · 60 s
+
+Der PC berechnet Bilder, der Monitor aktualisiert die Anzeige. Eine Grafikkarte kann beispielsweise 30 Bilder in einer Sekunde liefern, während der Monitor 60-mal aktualisiert. Dann erscheint jedes Bild bei gleichmäßiger Ausgabe zweimal. Auf einem langsamen Projektor macht die Zeitlupe die einzelnen Schritte sichtbar.
+(Zeitraffer vermeiden. Die Bewegung anhalten und genau einen Schritt weiterschalten.)
+
+16. Vom PC zum Monitor · 68 s
+
+Welches Kabel passt? VGA überträgt analoge Signale. Bei DVI gibt es verschiedene Varianten. Heute sind HDMI und DisplayPort weit verbreitet. USB-C beschreibt zunächst den Stecker. Für unser Beispiel müssen die Geräte und das Kabel auch Video unterstützen. Woher stammen die Bilddaten, die der Monitor empfängt?
+(Einen Stecker drehen, eine Buchse auswählen und das Bildsignal verfolgen.)
+
+17. Die Grafikkarte · 95 s
+
+Die Grafikkarte nimmt Aufträge vom PC entgegen. Viele Recheneinheiten der GPU bearbeiten Daten parallel. Im VRAM liegen Texturen und die berechneten Bilder. Der Bildausgang überträgt das Ergebnis an den Monitor. Die Bauteile erzeugen Wärme. Kühler und Lüfter führen sie ab. Die Auslastung hängt vom Programm und von seinen Einstellungen ab.
+(Erst die Karte drehen. GPU, Speicher und Stromversorgung einzeln zeigen. Im Arbeitsprozess die Last wechseln.)
+
+18. Schnittstellen der Grafikkarte · 58 s
+
+Über PCI Express bekommt die Grafikkarte Befehle und Daten. Auch Strom kommt über den Steckplatz. Bei dieser Karte liefert das Netzteil zusätzlich Strom über ein eigenes Kabel. Die GPU liest Texturen aus dem VRAM und schreibt Bilddaten zurück. Über HDMI oder DisplayPort gelangt das Bild zum Monitor. Wo müssen wir das Kabel einstecken, damit das Signal direkt von unserer Grafikkarte kommt?
+(Die vier Schritte zeigen, dann den Kabeltest starten. Die richtige Buchse sitzt unten an der Slotblende der Grafikkarte.)
+
+19. Integrierte und separate Grafik · 60 s
+
+Die integrierte GPU ist Teil des Prozessors und teilt sich den Arbeitsspeicher mit der CPU. Bei einer separaten Grafikkarte sitzt die GPU auf einer eigenen Platine mit Videospeicher. Hier steckt sie im PCIe-Steckplatz. Das hilft bei aufwendigen 3D-Szenen.
+(Die Metallkappe anheben und die iGPU zeigen. Dann zur dGPU wechseln und die Anschlüsse zeigen.)
+
+20. Was braucht FALKE? · 65 s
+
+In unserem Fallbeispiel möchte FALKE zehn Arbeitsplätze für die Entwicklung und Wartung von Software ausstatten. Bei einer Fehlermeldung lesen wir das Ticket, prüfen den Code und testen die Änderung im Browser. Wie viele Fenster müssen gleichzeitig sichtbar sein? Wie scharf ist die Schrift? Kann jeder den Monitor passend einstellen? Beim zweiten Bildschirm zählen auch die Blickwinkel. Für flüssiges Scrollen ist die Bildfrequenz interessant. Außerdem müssen wir prüfen, welche Grafikleistung die Programme brauchen und welche Anschlüsse die vorhandenen PCs bieten.
+(Ein, zwei und drei Monitore vergleichen. „Code ändern“ zeigt die Vorschau. Optional Größe und Auflösung, Hochformat, Paneltypen, Grafik, Bildfrequenz und Anschlüsse zeigen.)
+
+21. Unsere Empfehlung für FALKE · 58 s
+
+Wir empfehlen zwei Monitore. Beim Debuggen sehen wir den Code links und die Anwendung rechts. Ein dritter Bildschirm würde nur gelegentlich gebraucht. 27 Zoll mit QHD ergeben rund 109 Pixel pro Zoll. IPS hält die Farben auch beim Blick zur Seite stabil. Die matte Oberfläche verringert Spiegelungen. Höhe und Neigung lassen sich einstellen, im Hochformat sehen wir mehr Zeilen. Bis zu 100 Hertz machen das Scrollen flüssiger. Für unsere Programme reicht die integrierte Grafik. Vor dem Kauf prüfen wir beide Ausgänge zusammen.
+(Die Punkte nacheinander auswählen. Als Beispiele passen der Dell P2725D, der HP 527pq und die bereits vorhandene Intel UHD 770. Entscheidend sind die Eigenschaften.)
+
+22. Kosten pro Arbeitsplatz · 33 s
+
+Was würde diese Ausstattung kosten? Wir rechnen beispielhaft mit dem Dell P2725D für 219 Euro und 91 Cent. Zwei Geräte kosten zusammen 439 Euro und 82 Cent. Die Standfüße sind dabei. Wir nutzen die vorhandenen PCs, Grafikeinheiten und Kabel weiter. Für zehn Plätze sind das 4.398 Euro und 20 Cent vor Versand und Montage.
+(Die Stückzahl variiert die Gesamtkosten auch auf der nächsten Folie. Für unser Beispiel wieder zehn Plätze einstellen.)
+
+23. Budget, Empfehlung und Luxus · 45 s
+
+Mit dem Budgetmodell sparen wir rund 362 Euro pro Person. Auf einem kleinen Bildschirm müssen wir aber ständig zwischen Code, Ticket und Vorschau wechseln. Der Standfuß lässt sich nur neigen. Am anderen Ende stehen drei große OLED-Monitore und eine zusätzliche Grafikkarte. Das kostet pro Platz rund 2.777 Euro mehr als unser Vorschlag. Das dritte Display braucht viel Platz, und von 240 Hertz oder mehr 3D-Leistung profitieren wir beim Beheben von Fehlern kaum. Deshalb wählen wir die mittlere Ausstattung.
+(Budget, Luxus und dann Empfehlung zeigen. Der TN-Preis ist ein älteres Vergleichsangebot. Bei Luxus sind 240 Hz ein Höchstwert je Bildschirm, keine Zusage für den gleichzeitigen Betrieb.)
+
+24. Fazit für FALKE · 20 s
+
+Unsere Wahl für FALKE sind zwei gut einstellbare QHD-Monitore pro Person. So bleiben Code und Ergebnis sichtbar. Die vorhandenen PCs können wir weiterverwenden. Bei welchen Aufgaben würde sich für euch ein dritter Monitor lohnen?
+(Fragen aufnehmen. Q öffnet die Quellen.)
+
+25. Quellen und Preise · 10 s
+
+Die Preise sind Beispiele aus Deutschland. Vor der Bestellung prüfen wir Angebot, Liefermenge, Versand und die Anschlüsse am konkreten PC.
+(Die einzelnen Angebotsdaten stehen bei den Quellen.)
+
+KOSTENBLATT · Fallbeispiel FALKE
+10 vorhandene PCs mit passenden Kabeln. Geizhals DE, inkl. MwSt., ohne Versand und Montage. Das Budgetangebot stammt aus dem November.
+
+Budget · 1 × HANNspree HL225HPB · Full HD · 77,90 € pro Gerät · 22.11.2026
+https://geizhals.de/hannspree-hl225hpb-a1679232.html
++ vorhandene Grafik · 0 €
+77,90 € pro Platz · 779,00 € für zehn Plätze
+
+Empfehlung · 2 × Dell P2725D · QHD · 219,91 € pro Gerät · 15.12.2026
+https://geizhals.de/dell-pro-27-plus-qhd-monitor-p2725d-210-brdl-a3435678.html
++ vorhandene Grafik · 0 €
+439,82 € pro Platz · 4.398,20 € für zehn Plätze
+
+Luxus · 3 × GIGABYTE AORUS FO32U2P · 4K · 899,00 € pro Gerät · 16.12.2026
+https://geizhals.de/gigabyte-aorus-fo32u2p-a3140772.html
++ ASUS Dual GeForce RTX 5060 OC · 519,90 € · 15.12.2026
+https://geizhals.de/asus-dual-geforce-rtx-5060-oc-a3474748.html
+3.216,90 € pro Platz · 32.169,00 € für zehn Plätze
+
+Bei Luxus sind 240 Hz der Höchstwert je Monitor. Vor der Bestellung Preise, Liefermenge, Netzteil und den gleichzeitigen Betrieb der Bildausgänge prüfen.

@@ -1,0 +1,13 @@
+{
+  "name": "bildtechnik",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0"
+  }
+}

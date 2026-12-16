@@ -1,0 +1,3 @@
+const screens=[cover,agenda,basics,photoZoom,technologies,o=>device(2,o),o=>device(0,o),families,()=>panelPage(0),()=>panelPage(1),()=>panelPage(2),o=>device(3,o),comparison,resolution,frequency,connections,o=>device(1,o),interfaces18,systems,devPage,devPage,devPage,devPage,devClose,devLinks]
+const fromHash=()=>{let n=parseInt(location.hash.slice(1))-1;const url=new URL(location.href),version=Number(url.searchParams.get('v'));if(url.searchParams.has('mode')){url.searchParams.delete('mode');history.replaceState(null,'',url)}if(version>0&&version<22){if(version<17&&n>=16)n--;if(version<18&&n>=17)n++;if(n>19)n--;url.searchParams.set('v','22');history.replaceState(null,'',url)}if(n===25)n=24;go(topics[n]?n:0)}
+window.onhashchange=fromHash;fromHash()
