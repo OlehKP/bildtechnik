@@ -682,10 +682,10 @@ table{font-size:3.28cqw}td,th{padding:.95em .4em}
 #work6{height:min(58cqw,49vh);border-radius:1.1em}
 .atDesk .visual{max-width:none;min-width:0;align-self:center}
 .tools6,.windowList,.live6,.bill6,.quantity6,.quantity6>div,.buttons6,.glyph6{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;justify-content:space-between}
-.tools6,.biz small,.shop6{font-size:clamp(.875rem,1.03vw,1.32rem);font-weight:450;color:#c0bed6;line-height:1.45}
+.tools6,.biz small{font-size:clamp(.875rem,1.03vw,1.32rem);font-weight:450;color:#c0bed6;line-height:1.45}
 .tools6{border-bottom:1px solid var(--line);padding:.5em 0 .77em;gap:.4em}.tools6 button{font-size:1em;padding:.5em .6em;border:0;min-height:2em;color:#d9ceff}.tools6 span,.windowList span{margin-right:auto}
 #extra6{min-height:10vh;padding-top:1.5vh;font-size:clamp(1rem,1.25vw,1.57rem)}
-#extra6 small,.biz .shop6 small{display:block;margin-top:.36em}
+#extra6 small{display:block;margin-top:.36em}
 .live6,.buttons6,.glyph6{justify-content:center}
 .live6 label{display:flex;align-items:center;gap:.27em;font:500 clamp(1rem,1.36vw,1.55rem) Consolas,monospace;color:#93e5ff}
 #hex6,#seats6{border:1px solid #a798ff55;border-radius:.43em;background:#100e21;color:#ffe0a6;height:2.25em;padding:.28em .48em;width:9ch}
@@ -717,10 +717,6 @@ table{font-size:3.28cqw}td,th{padding:.95em .4em}
 .compare6 button:nth-child(3) i{background:#85ead1}.compare6 button:nth-child(4) i{background:#bb9cff}
 .compare6 small{display:block;font-size:.91em}.compare6 button:nth-child(3) small{color:#8defd7}
 @keyframes bar6{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.shop6{text-align:left}
-.shop6>div,.shop6>a{display:block;padding:.76em .4em;border-bottom:1px solid var(--line)}
-.shop6>div a,.shop6 b{font-size:1.2em;color:white}
-.shop6 a{text-decoration:none}.shop6 a:hover{text-decoration:underline;color:#d8bfff}.shop6 b{float:right;color:#9cefd8}
 .screens6{display:flex;align-items:center;justify-content:center;height:100%;gap:1%;width:100%}.screens6 canvas{border:5px solid #1e2231;max-height:100%;object-fit:contain}
 .atDesk.filled6 section{display:block}.filled6 article{display:none}.filled6 .visual{width:min(100%,134vh);margin:auto}.filled6 #work6{height:min(54cqw,57vh)}
 @media(max-height:790px) and (min-width:901px){
@@ -835,7 +831,7 @@ table{font-size:3.28cqw}td,th{padding:.95em .4em}
 .why24{padding-left:1.13em;margin:.48em 0;line-height:1.38;color:#cbcbe2;font-size:clamp(.95rem,min(1.34vw,2.38vh),1.85rem)}
 .why24 li+li{margin-top:.39em}.why24 li::marker{color:#baa7ff}
 .sum24{font-variant-numeric:tabular-nums;margin:.45em 0}.sum24 b,.usb24 b{color:#86e5ca}
-#extra6 a,.shop6 a{color:#c6b8ff;text-decoration:underline;text-underline-offset:.18em}
+#extra6 a{color:#c6b8ff;text-decoration:underline;text-underline-offset:.18em}
 .usb24,#gpuView24{display:flex;justify-content:center;gap:1em;flex-wrap:wrap}
 #gpuView24{margin:0;gap:.48em}#pause24{margin-top:.6em}
 .atDesk .tools6 span[hidden]{display:none}
@@ -846,14 +842,12 @@ table{font-size:3.28cqw}td,th{padding:.95em .4em}
 @media(min-width:901px){
  .biz.atDesk section{grid-template-columns:40% 57%}
  .atDesk #options6 .choice button{padding:.49em .65em}
- .biz.p24 .shop6{gap:.46em}
 }
 @media(max-width:600px){
  .p22 .compare6>div,.p22 .compare6 button{font-size:clamp(.69rem,3.55vw,.9rem)}
  .p22 .compare6 button{column-gap:.15rem}
  .biz .why24{font-size:.92rem}
  .biz .bill6{font-size:.91rem}
- .biz .shop6 div{flex-wrap:wrap}
 }
 @media(max-width:900px){
  .biz.atDesk:not(.filled6) section.teaching{gap:.42rem;padding-block:.62rem}
@@ -879,23 +873,34 @@ table{font-size:3.28cqw}td,th{padding:.95em .4em}
 }
 
 .aiCredit{display:block;color:#b9aceb;font-size:clamp(.94rem,1.18vw,1.45rem);margin-top:.45em;line-height:1.35}
-#referenceList h3,.refGroup h3{color:#c6b8ff;font-size:clamp(1.12rem,1.6vw,1.8rem);margin-bottom:.55em}
+.refGroup h3{color:#c6b8ff;font-size:clamp(1.12rem,1.6vw,1.8rem);margin-bottom:.55em}
 .refGroup{margin:1.7em 0}
-#referenceList p{margin-top:1em;font-size:1em}
-#referenceList>a{padding:.86em .12em;font-size:clamp(1rem,1.26vw,1.5rem);line-height:1.4;text-decoration:none}
-#referenceList>a:hover,#referenceList>a:focus-visible{color:white;text-decoration:underline}
-#refTabs+.toolbar{justify-content:flex-start}
-.p24 .teaching article>p{margin-top:.64em}
+.slideCredit{color:#bbb8d3;font-size:clamp(.875rem,1vw,1.16rem);white-space:nowrap;margin-right:.45rem}
+.lesson section.thanks{display:block;width:min(100%,100rem);text-align:left;padding-block:4vh}
+.thanks h2{font-size:clamp(2rem,min(4.5vw,7.8vh),5.2rem);text-align:center;line-height:1.16;letter-spacing:-.055em}
+.thanks h3{font-size:clamp(1rem,1.35vw,1.5rem);color:#c0afff;margin:6vh 0 .65rem}
+.thanks dl{margin:0;border-bottom:1px solid var(--line);font-size:clamp(1rem,min(1.28vw,2.4vh),1.45rem);line-height:1.45}
+.thanks dl>div{display:grid;grid-template-columns:10em 1fr;gap:1em;padding:1.47vh 0;border-top:1px solid var(--line)}
+.thanks dt{color:#f7f6ff;font-weight:650}
+.thanks dd{display:flex;flex-wrap:wrap;margin:0;gap:.45em 0}
+.thanks dd a{color:#d2ccef;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#c3b9fa57}
+.thanks dd a:hover,.thanks dd a:focus-visible{color:white;text-decoration-color:#d6cdff}
+.thanks dd a+a{margin-left:.8em;padding-left:.8em;border-left:1px solid var(--line)}
 @media(max-width:900px){
- #referenceList>a{padding:.55em .12em}
- .p24 section.teaching{gap:.65rem;padding-block:.9rem}
- .p24 .teaching article>p,.p24 .teaching #info:not(:empty),.p24 .teaching .toolbar,.p24 .teaching .choice{margin-top:.55rem}
- .p24 .teaching #info p{line-height:1.32}
- .p24 .teaching .choice button,.p24 .toolbar button{padding:.5em .6em;min-height:2.4em}
- .p24 #referenceList p{margin-top:.65em}
- .p24 .shop6>div a,.p24 .shop6 b{font-size:1.03em}
- .p24 .shop6>div{display:grid;grid-template-columns:1fr auto;column-gap:.6em;padding:.6em .2em}
- .p24 .shop6>div small{grid-column:1/-1}
+ footer:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-rows:auto 1fr;height:74px;row-gap:0}
+ .slideCredit{grid-row:1;grid-column:1/-1;text-align:center;margin:0;line-height:1.5;font-size:.875rem}
+ footer .rail{min-width:0}
+ .rail button{min-width:0}
+ .thanks h2{font-size:clamp(1.6rem,6.6vw,2.6rem);overflow-wrap:anywhere}
+ .thanks h3{margin-top:3vh}
+ .thanks dl>div{grid-template-columns:1fr;gap:.3em;padding:1vh 0}
+ .thanks dd{gap:.3em .95em}
+ .thanks dd a+a{margin:0;padding:0;border:none}
+ .thanks dd a{font-size:.94rem}
+}
+@media(min-width:901px) and (max-width:1180px){
+ .thanks dl>div{grid-template-columns:8.2em 1fr}
+ .thanks dd a+a{margin-left:.5em;padding-left:.5em}
 }
 </style>
 </head>
@@ -4762,8 +4767,7 @@ const topics = [
   "Unsere Empfehlung für FALKE",
   "Kosten pro Arbeitsplatz",
   "Budget, Empfehlung und Luxus",
-  "Fazit für FALKE",
-  "Quellen und Preise"
+  "Dank und Quellen"
 ]
 
 const routes = [
@@ -4774,7 +4778,7 @@ const routes = [
   [16,"Grafikkarten","Aufbau, Schnittstellen und Bauformen"],
   [19,"Anwendungsentwicklung","Entwicklung und Wartung bei FALKE"],
   [21,"Kostenvergleich","Drei Varianten für zehn Arbeitsplätze"],
-  [23,"Fazit und Quellen","Unsere Entscheidung und die Preisquellen"]
+  [23,"Dank und Quellen","Fachinformationen, Preise und Bildnachweise"]
 ]
 
 const times = [
@@ -4801,7 +4805,6 @@ const times = [
   58,
   33,
   45,
-  20,
   10
 ]
 
@@ -4829,12 +4832,11 @@ const notes = [
   ["Wir empfehlen zwei Monitore. Beim Debuggen sehen wir den Code links und die Anwendung rechts. Ein dritter Bildschirm würde nur gelegentlich gebraucht. 27 Zoll mit QHD ergeben rund 109 Pixel pro Zoll. IPS hält die Farben auch beim Blick zur Seite stabil. Die matte Oberfläche verringert Spiegelungen. Höhe und Neigung lassen sich einstellen, im Hochformat sehen wir mehr Zeilen. Bis zu 100 Hertz machen das Scrollen flüssiger. Für unsere Programme reicht die integrierte Grafik. Vor dem Kauf prüfen wir beide Ausgänge zusammen.","Die Punkte nacheinander auswählen. Als Beispiele passen der Dell P2725D, der HP 527pq und die bereits vorhandene Intel UHD 770. Entscheidend sind die Eigenschaften."],
   ["Was würde diese Ausstattung kosten? Wir rechnen beispielhaft mit dem Dell P2725D für 219 Euro und 91 Cent. Zwei Geräte kosten zusammen 439 Euro und 82 Cent. Die Standfüße sind dabei. Wir nutzen die vorhandenen PCs, Grafikeinheiten und Kabel weiter. Für zehn Plätze sind das 4.398 Euro und 20 Cent vor Versand und Montage.","Die Stückzahl variiert die Gesamtkosten auch auf der nächsten Folie. Für unser Beispiel wieder zehn Plätze einstellen."],
   ["Mit dem Budgetmodell sparen wir rund 362 Euro pro Person. Auf einem kleinen Bildschirm müssen wir aber ständig zwischen Code, Ticket und Vorschau wechseln. Der Standfuß lässt sich nur neigen. Am anderen Ende stehen drei große OLED-Monitore und eine zusätzliche Grafikkarte. Das kostet pro Platz rund 2.777 Euro mehr als unser Vorschlag. Das dritte Display braucht viel Platz, und von 240 Hertz oder mehr 3D-Leistung profitieren wir beim Beheben von Fehlern kaum. Deshalb wählen wir die mittlere Ausstattung.","Budget, Luxus und dann Empfehlung zeigen. Der TN-Preis ist ein älteres Vergleichsangebot. Bei Luxus sind 240 Hz ein Höchstwert je Bildschirm, keine Zusage für den gleichzeitigen Betrieb."],
-  ["Unsere Wahl für FALKE sind zwei gut einstellbare QHD-Monitore pro Person. So bleiben Code und Ergebnis sichtbar. Die vorhandenen PCs können wir weiterverwenden. Bei welchen Aufgaben würde sich für euch ein dritter Monitor lohnen?","Fragen aufnehmen. Q öffnet die Quellen."],
-  ["Hier findet ihr die Quellen zu den einzelnen Themen. Die Preise sind Beispiele aus Deutschland. Das Szenario bei FALKE ist ein Rechenbeispiel.","Die Quellen nach Thema zeigen. Mit Q lassen sich die Quellen der jeweiligen Folie öffnen."]
+  ["Vielen Dank für eure Aufmerksamkeit!","Mit Q lässt sich das vollständige Quellenverzeichnis öffnen."]
 ]
 
-const aiCredit = 'KI-Co-Autor · ChatGPT (OpenAI)'
-const aiRole = 'ChatGPT hat an den Erklärtexten, der Struktur und dem Code für die interaktiven 3D-Modelle mitgearbeitet.'
+const aiCredit = 'KI-Co-Autor · OpenAI Codex (GPT-6)'
+const aiRole = 'OpenAI Codex hat an den Erklärtexten, der Struktur und dem Code für die interaktiven 3D-Modelle mitgearbeitet.'
 const refs = [
   ["EIZO · LCD und OLED","https://www.eizo.com/library/basics/oled/"],
   ["LEIFIphysik · Die Bildröhre","https://www.leifiphysik.de/elektrizitaetslehre/bewegte-ladungen-feldern/geschichte/roehrenfernseher"],
@@ -4894,8 +4896,7 @@ const sources = [
   [8,26,28,24,25],
   [8,26],
   [7,8,23,27],
-  [7,8,23,27,24,25,26,28],
-  [7,8,23,27,24,25,26,28]
+  refs.map((_,i)=>i)
 ]
 
 const sourceGroups = [
@@ -4994,6 +4995,10 @@ function stepBy(v){return slides[ordinal(page)-1+v]}
 function rails(){
  $('footer').innerHTML=`<div id="num"></div><div class="rail">${slides.map((i,n)=>`<button data-index="${i}" aria-label="${n+1}. ${topics[i]}" title="${topics[i]}"></button>`).join('')}</div>${btn('prev','prev','Zurück',false)}${btn('next','next','Weiter',false)}`
  $('#prev').insertAdjacentHTML('beforebegin','<span id="fullHint" role="status" hidden>Vollbild ist hier gesperrt. Bitte im Browser öffnen oder F11 verwenden.</span><button id="presentationFull" aria-keyshortcuts="F"></button>')
+ const credit=document.createElement('small')
+ credit.className='slideCredit'
+ credit.textContent=aiCredit
+ $('.rail').after(credit)
  $('#presentationFull').onclick=toggleFullscreen
  document.addEventListener('fullscreenchange',syncFullscreen)
  document.addEventListener('webkitfullscreenchange',syncFullscreen)
@@ -5042,7 +5047,7 @@ function go(i,opened=false){
  }
  $('footer').hidden=!started
  touch=null
- cleanup();cleanup=()=>{};if(i<19||i>23)loseStation();cancelAnimationFrame(frame);page=i
+ cleanup();cleanup=()=>{};if(i<19||i>22)loseStation();cancelAnimationFrame(frame);page=i
  if(started || startAt===1)history.replaceState(null,'','#'+(i+1))
  $('#num').innerHTML=pad(ordinal(i))+' <span>/ '+slides.length+'</span>'
  $('#prev').disabled=i===0;$('#next').disabled=i===slides.at(-1)
@@ -5088,7 +5093,7 @@ function movie(fn,{speed=1,run=motion}={}){
 }
 const player=(slow=true)=>`<div class="toolbar"><button id="playTime">Pause</button>${slow?'<button id="slower">Zeitlupe</button>':''}<button id="replay" aria-label="Neu starten" title="Neu starten">${ico('repeat',17)}</button></div>`
 function agenda(){
- stage.innerHTML=`<section class="agenda"><div><div class="eyebrow">Präsentation · ${topics.length} Folien</div><h2>Gliederung</h2></div><div class="agendaGrid">${routes.map(([i,title,detail],n)=>{let r=slides.filter(j=>j>=i&&j<(routes[n+1]?.[0]||25));return `<button data-index="${r[0]}"><strong>${pad(n+1)}</strong><div><h3>${title}</h3><p>${detail}</p></div><small>${pad(ordinal(r[0]))}${r.length>1?'–'+pad(ordinal(r.at(-1))):''}</small></button>`}).join('')}</div><p class="cap">Kapitel auswählen oder mit den Pfeiltasten weiterblättern. N öffnet den Sprechtext.</p></section>`
+ stage.innerHTML=`<section class="agenda"><div><div class="eyebrow">Präsentation · ${topics.length} Folien</div><h2>Gliederung</h2></div><div class="agendaGrid">${routes.map(([i,title,detail],n)=>{let r=slides.filter(j=>j>=i&&j<(routes[n+1]?.[0]||topics.length));return `<button data-index="${r[0]}"><strong>${pad(n+1)}</strong><div><h3>${title}</h3><p>${detail}</p></div><small>${pad(ordinal(r[0]))}${r.length>1?'–'+pad(ordinal(r.at(-1))):''}</small></button>`}).join('')}</div><p class="cap">Kapitel auswählen oder mit den Pfeiltasten weiterblättern. N öffnet den Sprechtext.</p></section>`
 }
 
 const landscape=(klass='')=>`<img draggable="false" alt="Moraine Lake mit Berggipfeln und Kanus" class="${klass}" src="${photo}">`
@@ -6256,25 +6261,26 @@ function devPage(){
  $$('.compare6 button').forEach((b,j)=>b.onclick=()=>compare6(j));compare6(1)
  }
 }
-function devClose(){
- intro('Unsere Wahl für <em>FALKE</em>','Zwei matte 27-Zoll-IPS-Monitore mit QHD und 100 Hz pro Platz. Das Team kann Code und Ergebnis direkt vergleichen und die vorhandene Grafik weiterverwenden.',`<div class="box6"><div id="work6" class="viewer3d"></div></div><div class="bill6">10 Arbeitsplätze · 20 Monitore <b>${currency(amount24(1)*10)}</b></div><small>Beispiel mit Dell P2725D · ohne Versand und Montage</small>`,`<div class="toolbar"><button data-index="22">Kosten vergleichen</button>${button6('toSources6','Quellen')}<button data-index="0">Titelseite</button></div>`,parts('Wann lohnt sich ein dritter Monitor?','Vielen Dank für eure Aufmerksamkeit!<br>Oleh und Illia'))
- const h=$('#work6')
- try{station6??=window.makeStation(h,drawPrograms)}catch{station6=flatStation(h)}
- station6.mount(h);station6.set({n:2,res:1,size:27,pivot:false,turn:12,tilt:3,level:.12,gpu:false,matt:true,sun:false,color:devColor,typed:devColor,typing:false,compare:false,motion,angle:-.13,el:.21,zoom:.977,x:.45,y:1.7})
- $('#toSources6').onclick=()=>go(24)
-}
-function devLinks(){
- intro('Quellen und <em>Preise</em>','Oleh und Illia',`<div class="shop6" id="referenceList" aria-live="polite"></div>`,choose('refTabs',sourceGroups.map(([name])=>name))+`<div class="toolbar">${button6('sources6','Alle Quellen')}<button data-index="0">Zur Titelseite</button></div>`,parts(aiCredit,aiRole))
- $('#sources6').onclick=()=>modal('sources')
- choices('refTabs',i=>{
-   const [name,ids]=sourceGroups[i]
-   const prices=name==='Preise'
-   const links=prices?deals.map(([,d,,,p,hz,v],n)=>`<div>${priceLink6(n)}<b>${currency(p)}</b><small>${variants24[n]} · ${d} · ${hz} Hz · ${v}</small></div>`).join('')+`<div>${priceLink6(3)}<b>${currency(extraCard24[1])}</b><small>Luxus · Grafikkarte · ${extraCard24[2]}</small></div>`:ids.map(refLink).join('')
-   $('#referenceList').innerHTML=`<h3>${name}</h3>${links}`+(prices?'<p>Geizhals Deutschland · Preise pro Gerät zum angegebenen Datum, inkl. MwSt., ohne Versand und Montage.</p>':'')
- })
+function closingSlide(){
+ const label=[
+   'EIZO (OLED)','LEIFIphysik','HP','RTINGS','VESA','ASUS (PCIe)','Intel',
+   'HANNspree HL225HPB','Dell P2725D','EIZO (LCD)','ASUS',
+   'Justine Milton (CC0)','EIZO (Blickwinkel)','DisplayModule','Universal Display',
+   'EIZO (PPI)','HP (Hertz)','EIZO (Reaktionszeit)','HP (Helligkeit)','Dell','Microsoft Learn',
+   'EIZO','ASUS (Kühlung)','AORUS FO32U2P','ArbStättV','Intel UHD 770',
+   'Dell P2725D','ASUS RTX 5060 OC','HP 527pq','Three.js','Inter','Manrope'
+ ]
+ const link=id=>{
+   const [title,url]=refs[id]
+   return `<a href="${url}" title="${title}" aria-label="${title}" target="_blank" rel="noopener">${label[id]||title}</a>`
+ }
+ const groups=sourceGroups.map(([name,ids])=>
+   `<div><dt>${name==='Preise'?'Geizhals DE':name}</dt><dd>${ids.map(link).join('')}</dd></div>`
+ ).join('')
+ stage.innerHTML=`<section class="thanks"><h2>Vielen Dank für eure <em>Aufmerksamkeit!</em></h2><h3>Quellen</h3><dl>${groups}</dl></section>`
 }
 
-const screens=[cover,agenda,basics,photoZoom,technologies,o=>device(2,o),o=>device(0,o),families,()=>panelPage(0),()=>panelPage(1),()=>panelPage(2),o=>device(3,o),comparison,resolution,frequency,connections,o=>device(1,o),interfaces18,systems,devPage,devPage,devPage,devPage,devClose,devLinks]
+const screens=[cover,agenda,basics,photoZoom,technologies,o=>device(2,o),o=>device(0,o),families,()=>panelPage(0),()=>panelPage(1),()=>panelPage(2),o=>device(3,o),comparison,resolution,frequency,connections,o=>device(1,o),interfaces18,systems,devPage,devPage,devPage,devPage,closingSlide]
 function fromHash(){
   let n=parseInt(location.hash.slice(1),10)-1
   const url=new URL(location.href)
@@ -6287,7 +6293,7 @@ function fromHash(){
     if(n>19)n--
     url.searchParams.set('v','22')
   }
-  if(n===25)n=24
+  if(n===24||n===25)n=topics.length-1
   if(!topics[n])n=0
   url.hash=String(n+1)
   history.replaceState(null,'',url)

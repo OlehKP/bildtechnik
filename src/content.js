@@ -22,8 +22,7 @@ const topics = [
   "Unsere Empfehlung für FALKE",
   "Kosten pro Arbeitsplatz",
   "Budget, Empfehlung und Luxus",
-  "Fazit für FALKE",
-  "Quellen und Preise"
+  "Dank und Quellen"
 ]
 
 const routes = [
@@ -34,7 +33,7 @@ const routes = [
   [16,"Grafikkarten","Aufbau, Schnittstellen und Bauformen"],
   [19,"Anwendungsentwicklung","Entwicklung und Wartung bei FALKE"],
   [21,"Kostenvergleich","Drei Varianten für zehn Arbeitsplätze"],
-  [23,"Fazit und Quellen","Unsere Entscheidung und die Preisquellen"]
+  [23,"Dank und Quellen","Fachinformationen, Preise und Bildnachweise"]
 ]
 
 const times = [
@@ -61,7 +60,6 @@ const times = [
   58,
   33,
   45,
-  20,
   10
 ]
 
@@ -89,12 +87,11 @@ const notes = [
   ["Wir empfehlen zwei Monitore. Beim Debuggen sehen wir den Code links und die Anwendung rechts. Ein dritter Bildschirm würde nur gelegentlich gebraucht. 27 Zoll mit QHD ergeben rund 109 Pixel pro Zoll. IPS hält die Farben auch beim Blick zur Seite stabil. Die matte Oberfläche verringert Spiegelungen. Höhe und Neigung lassen sich einstellen, im Hochformat sehen wir mehr Zeilen. Bis zu 100 Hertz machen das Scrollen flüssiger. Für unsere Programme reicht die integrierte Grafik. Vor dem Kauf prüfen wir beide Ausgänge zusammen.","Die Punkte nacheinander auswählen. Als Beispiele passen der Dell P2725D, der HP 527pq und die bereits vorhandene Intel UHD 770. Entscheidend sind die Eigenschaften."],
   ["Was würde diese Ausstattung kosten? Wir rechnen beispielhaft mit dem Dell P2725D für 219 Euro und 91 Cent. Zwei Geräte kosten zusammen 439 Euro und 82 Cent. Die Standfüße sind dabei. Wir nutzen die vorhandenen PCs, Grafikeinheiten und Kabel weiter. Für zehn Plätze sind das 4.398 Euro und 20 Cent vor Versand und Montage.","Die Stückzahl variiert die Gesamtkosten auch auf der nächsten Folie. Für unser Beispiel wieder zehn Plätze einstellen."],
   ["Mit dem Budgetmodell sparen wir rund 362 Euro pro Person. Auf einem kleinen Bildschirm müssen wir aber ständig zwischen Code, Ticket und Vorschau wechseln. Der Standfuß lässt sich nur neigen. Am anderen Ende stehen drei große OLED-Monitore und eine zusätzliche Grafikkarte. Das kostet pro Platz rund 2.777 Euro mehr als unser Vorschlag. Das dritte Display braucht viel Platz, und von 240 Hertz oder mehr 3D-Leistung profitieren wir beim Beheben von Fehlern kaum. Deshalb wählen wir die mittlere Ausstattung.","Budget, Luxus und dann Empfehlung zeigen. Der TN-Preis ist ein älteres Vergleichsangebot. Bei Luxus sind 240 Hz ein Höchstwert je Bildschirm, keine Zusage für den gleichzeitigen Betrieb."],
-  ["Unsere Wahl für FALKE sind zwei gut einstellbare QHD-Monitore pro Person. So bleiben Code und Ergebnis sichtbar. Die vorhandenen PCs können wir weiterverwenden. Bei welchen Aufgaben würde sich für euch ein dritter Monitor lohnen?","Fragen aufnehmen. Q öffnet die Quellen."],
-  ["Hier findet ihr die Quellen zu den einzelnen Themen. Die Preise sind Beispiele aus Deutschland. Das Szenario bei FALKE ist ein Rechenbeispiel.","Die Quellen nach Thema zeigen. Mit Q lassen sich die Quellen der jeweiligen Folie öffnen."]
+  ["Vielen Dank für eure Aufmerksamkeit!","Mit Q lässt sich das vollständige Quellenverzeichnis öffnen."]
 ]
 
-const aiCredit = 'KI-Co-Autor · ChatGPT (OpenAI)'
-const aiRole = 'ChatGPT hat an den Erklärtexten, der Struktur und dem Code für die interaktiven 3D-Modelle mitgearbeitet.'
+const aiCredit = 'KI-Co-Autor · OpenAI Codex (GPT-6)'
+const aiRole = 'OpenAI Codex hat an den Erklärtexten, der Struktur und dem Code für die interaktiven 3D-Modelle mitgearbeitet.'
 const refs = [
   ["EIZO · LCD und OLED","https://www.eizo.com/library/basics/oled/"],
   ["LEIFIphysik · Die Bildröhre","https://www.leifiphysik.de/elektrizitaetslehre/bewegte-ladungen-feldern/geschichte/roehrenfernseher"],
@@ -154,8 +151,7 @@ const sources = [
   [8,26,28,24,25],
   [8,26],
   [7,8,23,27],
-  [7,8,23,27,24,25,26,28],
-  [7,8,23,27,24,25,26,28]
+  refs.map((_,i)=>i)
 ]
 
 const sourceGroups = [

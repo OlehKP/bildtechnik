@@ -1,12 +1,12 @@
 ﻿Monitore, Displays & Grafikkarten
 Oleh und Illia · Sprechtext und Vorführhinweise
-KI-Co-Autor · ChatGPT (OpenAI)
-ChatGPT hat an den Erklärtexten, der Struktur und dem Code für die interaktiven 3D-Modelle mitgearbeitet.
+KI-Co-Autor · OpenAI Codex (GPT-6)
+OpenAI Codex hat an den Erklärtexten, der Struktur und dem Code für die interaktiven 3D-Modelle mitgearbeitet.
 
 Pfeiltasten zum Blättern, N für Notizen, Q für Quellen, G für Übersicht, F für Vollbild.
 Zeitangaben einschließlich kurzer Vorführungen. Hinweise in Klammern nicht vorlesen.
 
-PRÄSENTATION · 25 Folien
+PRÄSENTATION · 24 Folien
 
 OLEH · ca. 7 min 58 s
 
@@ -75,7 +75,7 @@ Bei OLED wandeln organische Schichten elektrische Energie direkt in Licht um. Sc
 Wir haben das Licht auf vier verschiedenen Wegen gesteuert. Entscheidend ist, was wir sehen möchten. Für die gemeinsame Arbeit ist der Blickwinkel wichtig. In dunklen Szenen fällt dagegen der Schwarzwert stärker auf. Welche Werte helfen uns nun beim Kauf?
 (Von der Seite vergleichen, dann auf die Nachtansicht schalten. Illia übernimmt.)
 
-ILLIA · ca. 10 min 25 s
+ILLIA · ca. 10 min 5 s
 
 14. Diagonale, Auflösung und PPI · 53 s
 
@@ -127,15 +127,10 @@ Was würde diese Ausstattung kosten? Wir rechnen beispielhaft mit dem Dell P2725
 Mit dem Budgetmodell sparen wir rund 362 Euro pro Person. Auf einem kleinen Bildschirm müssen wir aber ständig zwischen Code, Ticket und Vorschau wechseln. Der Standfuß lässt sich nur neigen. Am anderen Ende stehen drei große OLED-Monitore und eine zusätzliche Grafikkarte. Das kostet pro Platz rund 2.777 Euro mehr als unser Vorschlag. Das dritte Display braucht viel Platz, und von 240 Hertz oder mehr 3D-Leistung profitieren wir beim Beheben von Fehlern kaum. Deshalb wählen wir die mittlere Ausstattung.
 (Budget, Luxus und dann Empfehlung zeigen. Der TN-Preis ist ein älteres Vergleichsangebot. Bei Luxus sind 240 Hz ein Höchstwert je Bildschirm, keine Zusage für den gleichzeitigen Betrieb.)
 
-24. Fazit für FALKE · 20 s
+24. Dank und Quellen · 10 s
 
-Unsere Wahl für FALKE sind zwei gut einstellbare QHD-Monitore pro Person. So bleiben Code und Ergebnis sichtbar. Die vorhandenen PCs können wir weiterverwenden. Bei welchen Aufgaben würde sich für euch ein dritter Monitor lohnen?
-(Fragen aufnehmen. Q öffnet die Quellen.)
-
-25. Quellen und Preise · 10 s
-
-Hier findet ihr die Quellen zu den einzelnen Themen. Die Preise sind Beispiele aus Deutschland. Das Szenario bei FALKE ist ein Rechenbeispiel.
-(Die Quellen nach Thema zeigen. Mit Q lassen sich die Quellen der jeweiligen Folie öffnen.)
+Vielen Dank für eure Aufmerksamkeit!
+(Mit Q lässt sich das vollständige Quellenverzeichnis öffnen.)
 
 KOSTENBLATT · Fallbeispiel FALKE
 10 vorhandene PCs mit passenden Kabeln. Geizhals DE, inkl. MwSt., ohne Versand und Montage. Das Budgetangebot stammt aus dem November.

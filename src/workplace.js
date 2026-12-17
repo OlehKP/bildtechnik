@@ -503,20 +503,21 @@ function devPage(){
  $$('.compare6 button').forEach((b,j)=>b.onclick=()=>compare6(j));compare6(1)
  }
 }
-function devClose(){
- intro('Unsere Wahl für <em>FALKE</em>','Zwei matte 27-Zoll-IPS-Monitore mit QHD und 100 Hz pro Platz. Das Team kann Code und Ergebnis direkt vergleichen und die vorhandene Grafik weiterverwenden.',`<div class="box6"><div id="work6" class="viewer3d"></div></div><div class="bill6">10 Arbeitsplätze · 20 Monitore <b>${currency(amount24(1)*10)}</b></div><small>Beispiel mit Dell P2725D · ohne Versand und Montage</small>`,`<div class="toolbar"><button data-index="22">Kosten vergleichen</button>${button6('toSources6','Quellen')}<button data-index="0">Titelseite</button></div>`,parts('Wann lohnt sich ein dritter Monitor?','Vielen Dank für eure Aufmerksamkeit!<br>Oleh und Illia'))
- const h=$('#work6')
- try{station6??=window.makeStation(h,drawPrograms)}catch{station6=flatStation(h)}
- station6.mount(h);station6.set({n:2,res:1,size:27,pivot:false,turn:12,tilt:3,level:.12,gpu:false,matt:true,sun:false,color:devColor,typed:devColor,typing:false,compare:false,motion,angle:-.13,el:.21,zoom:.977,x:.45,y:1.7})
- $('#toSources6').onclick=()=>go(24)
-}
-function devLinks(){
- intro('Quellen und <em>Preise</em>','Oleh und Illia',`<div class="shop6" id="referenceList" aria-live="polite"></div>`,choose('refTabs',sourceGroups.map(([name])=>name))+`<div class="toolbar">${button6('sources6','Alle Quellen')}<button data-index="0">Zur Titelseite</button></div>`,parts(aiCredit,aiRole))
- $('#sources6').onclick=()=>modal('sources')
- choices('refTabs',i=>{
-   const [name,ids]=sourceGroups[i]
-   const prices=name==='Preise'
-   const links=prices?deals.map(([,d,,,p,hz,v],n)=>`<div>${priceLink6(n)}<b>${currency(p)}</b><small>${variants24[n]} · ${d} · ${hz} Hz · ${v}</small></div>`).join('')+`<div>${priceLink6(3)}<b>${currency(extraCard24[1])}</b><small>Luxus · Grafikkarte · ${extraCard24[2]}</small></div>`:ids.map(refLink).join('')
-   $('#referenceList').innerHTML=`<h3>${name}</h3>${links}`+(prices?'<p>Geizhals Deutschland · Preise pro Gerät zum angegebenen Datum, inkl. MwSt., ohne Versand und Montage.</p>':'')
- })
+function closingSlide(){
+ const label=[
+   'EIZO (OLED)','LEIFIphysik','HP','RTINGS','VESA','ASUS (PCIe)','Intel',
+   'HANNspree HL225HPB','Dell P2725D','EIZO (LCD)','ASUS',
+   'Justine Milton (CC0)','EIZO (Blickwinkel)','DisplayModule','Universal Display',
+   'EIZO (PPI)','HP (Hertz)','EIZO (Reaktionszeit)','HP (Helligkeit)','Dell','Microsoft Learn',
+   'EIZO','ASUS (Kühlung)','AORUS FO32U2P','ArbStättV','Intel UHD 770',
+   'Dell P2725D','ASUS RTX 5060 OC','HP 527pq','Three.js','Inter','Manrope'
+ ]
+ const link=id=>{
+   const [title,url]=refs[id]
+   return `<a href="${url}" title="${title}" aria-label="${title}" target="_blank" rel="noopener">${label[id]||title}</a>`
+ }
+ const groups=sourceGroups.map(([name,ids])=>
+   `<div><dt>${name==='Preise'?'Geizhals DE':name}</dt><dd>${ids.map(link).join('')}</dd></div>`
+ ).join('')
+ stage.innerHTML=`<section class="thanks"><h2>Vielen Dank für eure <em>Aufmerksamkeit!</em></h2><h3>Quellen</h3><dl>${groups}</dl></section>`
 }

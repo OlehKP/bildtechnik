@@ -1,4 +1,4 @@
-const screens=[cover,agenda,basics,photoZoom,technologies,o=>device(2,o),o=>device(0,o),families,()=>panelPage(0),()=>panelPage(1),()=>panelPage(2),o=>device(3,o),comparison,resolution,frequency,connections,o=>device(1,o),interfaces18,systems,devPage,devPage,devPage,devPage,devClose,devLinks]
+const screens=[cover,agenda,basics,photoZoom,technologies,o=>device(2,o),o=>device(0,o),families,()=>panelPage(0),()=>panelPage(1),()=>panelPage(2),o=>device(3,o),comparison,resolution,frequency,connections,o=>device(1,o),interfaces18,systems,devPage,devPage,devPage,devPage,closingSlide]
 function fromHash(){
   let n=parseInt(location.hash.slice(1),10)-1
   const url=new URL(location.href)
@@ -11,7 +11,7 @@ function fromHash(){
     if(n>19)n--
     url.searchParams.set('v','22')
   }
-  if(n===25)n=24
+  if(n===24||n===25)n=topics.length-1
   if(!topics[n])n=0
   url.hash=String(n+1)
   history.replaceState(null,'',url)

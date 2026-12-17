@@ -56,6 +56,10 @@ function stepBy(v){return slides[ordinal(page)-1+v]}
 function rails(){
  $('footer').innerHTML=`<div id="num"></div><div class="rail">${slides.map((i,n)=>`<button data-index="${i}" aria-label="${n+1}. ${topics[i]}" title="${topics[i]}"></button>`).join('')}</div>${btn('prev','prev','Zurück',false)}${btn('next','next','Weiter',false)}`
  $('#prev').insertAdjacentHTML('beforebegin','<span id="fullHint" role="status" hidden>Vollbild ist hier gesperrt. Bitte im Browser öffnen oder F11 verwenden.</span><button id="presentationFull" aria-keyshortcuts="F"></button>')
+ const credit=document.createElement('small')
+ credit.className='slideCredit'
+ credit.textContent=aiCredit
+ $('.rail').after(credit)
  $('#presentationFull').onclick=toggleFullscreen
  document.addEventListener('fullscreenchange',syncFullscreen)
  document.addEventListener('webkitfullscreenchange',syncFullscreen)
@@ -104,7 +108,7 @@ function go(i,opened=false){
  }
  $('footer').hidden=!started
  touch=null
- cleanup();cleanup=()=>{};if(i<19||i>23)loseStation();cancelAnimationFrame(frame);page=i
+ cleanup();cleanup=()=>{};if(i<19||i>22)loseStation();cancelAnimationFrame(frame);page=i
  if(started || startAt===1)history.replaceState(null,'','#'+(i+1))
  $('#num').innerHTML=pad(ordinal(i))+' <span>/ '+slides.length+'</span>'
  $('#prev').disabled=i===0;$('#next').disabled=i===slides.at(-1)
@@ -150,5 +154,5 @@ function movie(fn,{speed=1,run=motion}={}){
 }
 const player=(slow=true)=>`<div class="toolbar"><button id="playTime">Pause</button>${slow?'<button id="slower">Zeitlupe</button>':''}<button id="replay" aria-label="Neu starten" title="Neu starten">${ico('repeat',17)}</button></div>`
 function agenda(){
- stage.innerHTML=`<section class="agenda"><div><div class="eyebrow">Präsentation · ${topics.length} Folien</div><h2>Gliederung</h2></div><div class="agendaGrid">${routes.map(([i,title,detail],n)=>{let r=slides.filter(j=>j>=i&&j<(routes[n+1]?.[0]||25));return `<button data-index="${r[0]}"><strong>${pad(n+1)}</strong><div><h3>${title}</h3><p>${detail}</p></div><small>${pad(ordinal(r[0]))}${r.length>1?'–'+pad(ordinal(r.at(-1))):''}</small></button>`}).join('')}</div><p class="cap">Kapitel auswählen oder mit den Pfeiltasten weiterblättern. N öffnet den Sprechtext.</p></section>`
+ stage.innerHTML=`<section class="agenda"><div><div class="eyebrow">Präsentation · ${topics.length} Folien</div><h2>Gliederung</h2></div><div class="agendaGrid">${routes.map(([i,title,detail],n)=>{let r=slides.filter(j=>j>=i&&j<(routes[n+1]?.[0]||topics.length));return `<button data-index="${r[0]}"><strong>${pad(n+1)}</strong><div><h3>${title}</h3><p>${detail}</p></div><small>${pad(ordinal(r[0]))}${r.length>1?'–'+pad(ordinal(r.at(-1))):''}</small></button>`}).join('')}</div><p class="cap">Kapitel auswählen oder mit den Pfeiltasten weiterblättern. N öffnet den Sprechtext.</p></section>`
 }

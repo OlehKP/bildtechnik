@@ -1,6 +1,6 @@
 # Monitore, Displays & Grafikkarten
 
-Interaktive Präsentation von Oleh und Illia mit 25 Folien. Die 3D-Modelle zeigen unter anderem den Aufbau von CRT, LCD und OLED, die Komponenten einer Grafikkarte sowie den Unterschied zwischen iGPU und dGPU.
+Interaktive Präsentation von Oleh und Illia mit 24 Folien. Die 3D-Modelle zeigen unter anderem den Aufbau von CRT, LCD und OLED, die Komponenten einer Grafikkarte sowie den Unterschied zwischen iGPU und dGPU.
 
 ## Präsentieren
 
@@ -45,6 +45,6 @@ Nach jedem Push auf `main` baut [GitHub Actions](https://github.com/OlehKP/bildt
 
 ## Quellen
 
-KI-Co-Autor ist ChatGPT (OpenAI). Die KI hat an der Struktur, den Erklärtexten und der Programmierung der interaktiven Modelle mitgearbeitet. Das Quellenverzeichnis steht auch im Sprechtext.
+KI-Co-Autor ist OpenAI Codex (GPT-6). Die KI hat an der Struktur, den Erklärtexten und der Programmierung der interaktiven Modelle mitgearbeitet. Das Quellenverzeichnis steht auch im Sprechtext.
 
 Die letzte Folie und die Taste Q führen zu den Quellen. Das Foto vom Moraine Lake stammt von Justine Milton (CC0). Die Lizenztexte für Three.js, Inter und Manrope sind in der erzeugten HTML-Datei enthalten.
