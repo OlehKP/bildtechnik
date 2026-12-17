@@ -370,21 +370,13 @@ function connections(){
  ['HDMI überträgt digitale Bild- und Tonsignale. Der flache Stecker hat zwei abgeschrägte Ecken.','PC, Kabel und Monitor müssen die gewünschte Auflösung und Bildfrequenz gemeinsam unterstützen.'],
  ['DisplayPort überträgt Bild und Ton digital. Die Standardbuchse hat eine einzelne abgeschrägte Ecke.','Viele Desktop-PCs bieten mehrere DisplayPort-Ausgänge für zusätzliche Monitore.'],
  ['USB-C beschreibt die Steckerform. Für unser Videosignal verwenden wir DisplayPort Alt Mode.','Anschluss, Kabel und Monitor müssen die Übertragung unterstützen. Laden kann zusätzlich möglich sein.']]
- intro('Wie gelangt das Bild <em>zum Monitor?</em>','',`<div class="plugview viewer3d"></div><div class="pathway"><div class="tower"><i></i>PC</div><div class="wire"><b></b></div>${desk(landscape())}</div><div class="cap" id="feed"></div><div class="toolbar"><button id="plugSpin">360° drehen</button><button id="plugReset">Ansicht zurücksetzen</button></div>`,choose('cable',portsList)+'<div class="targets"><div class="parttitle">Passende Monitorbuchse auswählen</div><div class="jackrow"></div></div>')
+ intro('Wie gelangt das Bild <em>zum Monitor?</em>','',`<div class="plugview viewer3d"></div><div class="toolbar"><button id="plugSpin">360° drehen</button><button id="plugReset">Ansicht zurücksetzen</button></div>`,choose('cable',portsList))
  let v
- $('.jackrow').innerHTML=portsList.map((t,i)=>`<button><i class="jack j${i}"><b></b></i>${t}</button>`).join('')
  choices('cable',i=>{
  v?.dispose();$('.plugview').replaceChildren();v=miniModel(4+i,$('.plugview'))
  $('#plugSpin').textContent='360° drehen';let rot=false;$('#plugSpin').onclick=()=>{v.spin();rot=!rot;$('#plugSpin').textContent=rot?'Drehung anhalten':'360° drehen'}
  $('#plugReset').onclick=()=>{v.reset();rot=false;$('#plugSpin').textContent='360° drehen'}
  $('article>p').textContent=rows[i][0];info('Kompatibilität',rows[i][1])
- const path=$('.pathway'),text=$('#feed');path.classList.remove('linked')
- text.textContent='Stecker drehen und die passende Buchse anklicken.'
- $$('.jackrow button').forEach((el,k)=>{el.className='';el.onclick=()=>{
- $$('.jackrow button').forEach(b=>b.className='')
- let match=i===k;el.className=match?'valid':'wrong';path.classList.toggle('linked',match)
- text.textContent=match?portsList[i]+' verbunden · '+(i===0?'analoges':'digitales')+' Bildsignal vom PC zum Monitor.':'Dieser Stecker passt nicht direkt in die gewählte Buchse.'
- }})
  },2)
  cleanup=()=>v?.dispose()
 }

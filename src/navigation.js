@@ -69,7 +69,10 @@ function modal(mode){
  let body=''
  if(mode==='menu')body=`<h2>Übersicht</h2><div class="index">${slides.map(i=>`<button data-index="${i}" class="${i===page?'active':''}"><small>${pad(ordinal(i))}</small>${topics[i]}</button>`).join('')}</div><p class="hint">Pfeiltasten zum Blättern · F für Vollbild · N für Notizen · Esc zum Schließen</p>`
  if(mode==='notes')body=`<div class="eyebrow">${person(page)} · ca. ${times[page]} Sekunden</div><h2>${topics[page]}</h2><p>${notes[page][0]}</p><p class="cue">${notes[page][1]}</p><div class="notefoot">${btn('backNote','prev','Zurück',false)}${pad(ordinal(page))} / ${slides.length} ${btn('nextNote','next','Weiter',false)}</div>`
- if(mode==='sources')body=`<h2>Quellen</h2><p class="hint">Zu dieser Folie</p>${sources[page].map(refLink).join('')}<details><summary>Alle Quellen</summary>${refs.map((_,i)=>refLink(i)).join('')}</details><p class="hint">Modelle und Simulationen sind vereinfacht. Fotos und technische Quellen sind oben verlinkt. Die Preisangaben enthalten die MwSt. und gelten ohne Versand. Die Lieferbarkeit kann sich ändern.</p>`
+ if(mode==='sources'){
+   const list=sourceGroups.map(([name,ids])=>`<div class="refGroup"><h3>${name}</h3>${ids.map(refLink).join('')}</div>`).join('')
+   body=`<h2>Quellen</h2>${page===topics.length-1?list:`<p class="hint">Zu dieser Folie</p>${sources[page].map(refLink).join('')}<details><summary>Alle Quellen</summary>${list}</details>`}<p class="hint">Modelle und Simulationen sind vereinfacht. Die Preisangaben enthalten die MwSt. und gelten ohne Versand.</p>`
+ }
  dlg.innerHTML=btn('close','close','Schließen',false)+body
  if(!dlg.open)dlg.showModal()
  $('#close').onclick=()=>dlg.close()
@@ -118,7 +121,7 @@ const tabs=names=>'<div class="tabs">'+names.map((n,i)=>`<button data-tab="${i}"
 function bind(cb,i=0){let a=$$('[data-tab]');function choose(j){a.forEach((b,k)=>b.setAttribute('aria-pressed',j===k));cb(j)}a.forEach((b,k)=>b.onclick=()=>choose(k));choose(i)}
 function info(title,body){$('#info').innerHTML=`<h3>${title}</h3><p>${body}</p>`}
 function cover(){
-stage.innerHTML=`<section class="cover"><article><div class="eyebrow">Hardware am Arbeitsplatz-PC</div><h1>Monitore,<br>Displays &amp;<br><em>Grafikkarten</em></h1><p>Oleh und Illia</p><div class="starters"><button class="primary" id="startPresentation">${ico("play",17)}Präsentation starten</button></div></article><div class="hero" aria-hidden="true"><div class="ground"></div><div class="monitor"><img src="${img.screen}" alt=""></div><div class="card"><img src="${img.card}" alt=""></div></div></section>`
+stage.innerHTML=`<section class="cover"><article><div class="eyebrow">Hardware am Arbeitsplatz-PC</div><h1>Monitore,<br>Displays &amp;<br><em>Grafikkarten</em></h1><p>Oleh und Illia</p><small class="aiCredit">${aiCredit}</small><div class="starters"><button class="primary" id="startPresentation">${ico("play",17)}Präsentation starten</button></div></article><div class="hero" aria-hidden="true"><div class="ground"></div><div class="monitor"><img src="${img.screen}" alt=""></div><div class="card"><img src="${img.card}" alt=""></div></div></section>`
  $('#startPresentation').onclick=startPresentation
  cleanup=window.presentGPU($('.card'),true)
 }

@@ -38,11 +38,13 @@ ${licenses}
 </body>
 </html>
 `
-const {topics,times,notes,person,sources,refs,deals,shopURLs,currency,extraCard24,variants24,amount24} =
-  new Function(content+'\nreturn {topics,times,notes,person,sources,refs,deals,shopURLs,currency,extraCard24,variants24,amount24}')()
+const {topics,times,notes,person,sources,refs,deals,shopURLs,currency,extraCard24,variants24,amount24,sourceGroups,aiCredit,aiRole} =
+  new Function(content+'\nreturn {topics,times,notes,person,sources,refs,deals,shopURLs,currency,extraCard24,variants24,amount24,sourceGroups,aiCredit,aiRole}')()
+const grouped=sourceGroups.flatMap(([,ids])=>ids)
+if(grouped.length!==refs.length||!refs.every((_,i)=>grouped.includes(i)))throw Error('Quellenverzeichnis prüfen')
 if(topics.length!==notes.length || topics.length!==times.length || topics.length!==sources.length ||
   sources.some(list=>!list.length || list.some(i=>!refs[i]))) throw Error('Inhalte und Quellen prüfen')
-let out='Monitore, Displays & Grafikkarten\nOleh und Illia · Sprechtext und Vorführhinweise\n\nPfeiltasten zum Blättern, N für Notizen, Q für Quellen, G für Übersicht, F für Vollbild.\nZeitangaben einschließlich kurzer Vorführungen. Hinweise in Klammern nicht vorlesen.\n\nPRÄSENTATION · '+topics.length+' Folien\n'
+let out='Monitore, Displays & Grafikkarten\nOleh und Illia · Sprechtext und Vorführhinweise\n'+aiCredit+'\n'+aiRole+'\n\nPfeiltasten zum Blättern, N für Notizen, Q für Quellen, G für Übersicht, F für Vollbild.\nZeitangaben einschließlich kurzer Vorführungen. Hinweise in Klammern nicht vorlesen.\n\nPRÄSENTATION · '+topics.length+' Folien\n'
 topics.forEach((title,i)=>{
   if(i===0 || person(i)!==person(i-1)){
     const seconds=times.reduce((sum,t,j)=>sum+(person(i)===person(j)?t:0),0)
@@ -57,6 +59,11 @@ deals.forEach(([n,d,w,h,p,hz,date],i)=>{
   out+='\n'+currency(amount24(i))+' pro Platz · '+currency(amount24(i)*10)+' für zehn Plätze\n'
 })
 out+='\nBei Luxus sind 240 Hz der Höchstwert je Monitor. Vor der Bestellung Preise, Liefermenge, Netzteil und den gleichzeitigen Betrieb der Bildausgänge prüfen.\n'
+out+='\nQUELLENVERZEICHNIS\n'
+for(const [group,ids] of sourceGroups){
+  out+='\n'+group.toUpperCase()+'\n'
+  for(const id of ids)out+='\n'+refs[id][0]+'\n'+refs[id][1]+'\n'
+}
 fs.writeFileSync('index.html',html)
 fs.writeFileSync('Sprechtext.txt','\ufeff'+out)
 

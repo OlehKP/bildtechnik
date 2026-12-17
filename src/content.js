@@ -81,7 +81,7 @@ const notes = [
   ["Wir haben das Licht auf vier verschiedenen Wegen gesteuert. Entscheidend ist, was wir sehen möchten. Für die gemeinsame Arbeit ist der Blickwinkel wichtig. In dunklen Szenen fällt dagegen der Schwarzwert stärker auf. Welche Werte helfen uns nun beim Kauf?","Von der Seite vergleichen, dann auf die Nachtansicht schalten. Illia übernimmt."],
   ["Bei zwei gleich großen Monitoren kann die Zahl der Pixel unterschiedlich sein. QHD liefert pro Achse ein Drittel mehr Pixel als Full HD. Dadurch passen bei gleicher Skalierung mehr Inhalte auf die Fläche. Wenn wir die Diagonale bei gleicher Auflösung vergrößern, wächst jeder Pixel.","27 Zoll festhalten, Full HD und QHD vergleichen. Danach die Größe ändern."],
   ["Der PC berechnet Bilder, der Monitor aktualisiert die Anzeige. Eine Grafikkarte kann beispielsweise 30 Bilder in einer Sekunde liefern, während der Monitor 60-mal aktualisiert. Dann erscheint jedes Bild bei gleichmäßiger Ausgabe zweimal. Auf einem langsamen Projektor macht die Zeitlupe die einzelnen Schritte sichtbar.","Zeitraffer vermeiden. Die Bewegung anhalten und genau einen Schritt weiterschalten."],
-  ["Welches Kabel passt? VGA überträgt analoge Signale. Bei DVI gibt es verschiedene Varianten. Heute sind HDMI und DisplayPort weit verbreitet. USB-C beschreibt zunächst den Stecker. Für unser Beispiel müssen die Geräte und das Kabel auch Video unterstützen. Woher stammen die Bilddaten, die der Monitor empfängt?","Einen Stecker drehen, eine Buchse auswählen und das Bildsignal verfolgen."],
+  ["Welches Kabel passt? VGA überträgt analoge Signale. Bei DVI gibt es verschiedene Varianten. Heute sind HDMI und DisplayPort weit verbreitet. USB-C beschreibt zunächst den Stecker. Für unser Beispiel müssen die Geräte und das Kabel auch Video unterstützen. Woher stammen die Bilddaten, die der Monitor empfängt?","HDMI und DisplayPort drehen und die Form der Stecker vergleichen."],
   ["Die Grafikkarte nimmt Aufträge vom PC entgegen. Viele Recheneinheiten der GPU bearbeiten Daten parallel. Im VRAM liegen Texturen und die berechneten Bilder. Der Bildausgang überträgt das Ergebnis an den Monitor. Die Bauteile erzeugen Wärme. Kühler und Lüfter führen sie ab. Die Auslastung hängt vom Programm und von seinen Einstellungen ab.","Erst die Karte drehen. GPU, Speicher und Stromversorgung einzeln zeigen. Im Arbeitsprozess die Last wechseln."],
   ["Über PCI Express bekommt die Grafikkarte Befehle und Daten. Auch Strom kommt über den Steckplatz. Bei dieser Karte liefert das Netzteil zusätzlich Strom über ein eigenes Kabel. Die GPU liest Texturen aus dem VRAM und schreibt Bilddaten zurück. Über HDMI oder DisplayPort gelangt das Bild zum Monitor. Wo müssen wir das Kabel einstecken, damit das Signal direkt von unserer Grafikkarte kommt?","Die vier Schritte zeigen, dann den Kabeltest starten. Die richtige Buchse sitzt unten an der Slotblende der Grafikkarte."],
   ["Die integrierte GPU ist Teil des Prozessors und teilt sich den Arbeitsspeicher mit der CPU. Bei einer separaten Grafikkarte sitzt die GPU auf einer eigenen Platine mit Videospeicher. Hier steckt sie im PCIe-Steckplatz. Das hilft bei aufwendigen 3D-Szenen.","Die Metallkappe anheben und die iGPU zeigen. Dann zur dGPU wechseln und die Anschlüsse zeigen."],
@@ -90,9 +90,11 @@ const notes = [
   ["Was würde diese Ausstattung kosten? Wir rechnen beispielhaft mit dem Dell P2725D für 219 Euro und 91 Cent. Zwei Geräte kosten zusammen 439 Euro und 82 Cent. Die Standfüße sind dabei. Wir nutzen die vorhandenen PCs, Grafikeinheiten und Kabel weiter. Für zehn Plätze sind das 4.398 Euro und 20 Cent vor Versand und Montage.","Die Stückzahl variiert die Gesamtkosten auch auf der nächsten Folie. Für unser Beispiel wieder zehn Plätze einstellen."],
   ["Mit dem Budgetmodell sparen wir rund 362 Euro pro Person. Auf einem kleinen Bildschirm müssen wir aber ständig zwischen Code, Ticket und Vorschau wechseln. Der Standfuß lässt sich nur neigen. Am anderen Ende stehen drei große OLED-Monitore und eine zusätzliche Grafikkarte. Das kostet pro Platz rund 2.777 Euro mehr als unser Vorschlag. Das dritte Display braucht viel Platz, und von 240 Hertz oder mehr 3D-Leistung profitieren wir beim Beheben von Fehlern kaum. Deshalb wählen wir die mittlere Ausstattung.","Budget, Luxus und dann Empfehlung zeigen. Der TN-Preis ist ein älteres Vergleichsangebot. Bei Luxus sind 240 Hz ein Höchstwert je Bildschirm, keine Zusage für den gleichzeitigen Betrieb."],
   ["Unsere Wahl für FALKE sind zwei gut einstellbare QHD-Monitore pro Person. So bleiben Code und Ergebnis sichtbar. Die vorhandenen PCs können wir weiterverwenden. Bei welchen Aufgaben würde sich für euch ein dritter Monitor lohnen?","Fragen aufnehmen. Q öffnet die Quellen."],
-  ["Die Preise sind Beispiele aus Deutschland. Vor der Bestellung prüfen wir Angebot, Liefermenge, Versand und die Anschlüsse am konkreten PC.","Die einzelnen Angebotsdaten stehen bei den Quellen."]
+  ["Hier findet ihr die Quellen zu den einzelnen Themen. Die Preise sind Beispiele aus Deutschland. Das Szenario bei FALKE ist ein Rechenbeispiel.","Die Quellen nach Thema zeigen. Mit Q lassen sich die Quellen der jeweiligen Folie öffnen."]
 ]
 
+const aiCredit = 'KI-Co-Autor · ChatGPT (OpenAI)'
+const aiRole = 'ChatGPT hat an den Erklärtexten, der Struktur und dem Code für die interaktiven 3D-Modelle mitgearbeitet.'
 const refs = [
   ["EIZO · LCD und OLED","https://www.eizo.com/library/basics/oled/"],
   ["LEIFIphysik · Die Bildröhre","https://www.leifiphysik.de/elektrizitaetslehre/bewegte-ladungen-feldern/geschichte/roehrenfernseher"],
@@ -122,11 +124,14 @@ const refs = [
   ["Intel · UHD Graphics 770 im Core i5-14500","https://www.intel.de/content/www/de/de/products/sku/236784/intel-core-i5-processor-14500-24m-cache-up-to-5-00-ghz/specifications.html"],
   ["Dell · P2725D, Datenblatt und Anschlüsse","https://www.dell.com/de-de/shop/-/apd/-/p2725d_monitor/5M18J"],
   ["Geizhals DE · ASUS Dual GeForce RTX 5060 OC · 15.12.2026","https://geizhals.de/asus-dual-geforce-rtx-5060-oc-a3474748.html"],
-  ["HP · 527pq, Datenblatt","https://support.hp.com/de-de/product/product-specs/hp-series-5-pro-27-inch-qhd-monitor-527pq/model/2102108161"]
+  ["HP · Serie 5 Pro 527pq, technische Daten","https://www.hp.com/de-de/shop/products/monitors/hp-serie-5-pro-527pq-27-zoll-qhd-9d9s0ut-abb"],
+  ["Three.js · Bibliothek für die 3D-Modelle","https://threejs.org/"],
+  ["Fontsource · Schriftart Inter","https://fontsource.org/fonts/inter"],
+  ["Fontsource · Schriftart Manrope","https://fontsource.org/fonts/manrope"]
 ]
 
 const sources = [
-  [0,6],
+  [0,6,29,30,31],
   [0,2,6],
   [2,11],
   [0,11],
@@ -141,7 +146,7 @@ const sources = [
   [2,3,11,12],
   [7,8,15,11],
   [16,17],
-  [4,10,19,11,21],
+  [4,10,19,21],
   [5,6,20,22],
   [5,6,20,22,19],
   [6,5],
@@ -153,15 +158,14 @@ const sources = [
   [7,8,23,27,24,25,26,28]
 ]
 
-const devRefs = [
-  7,
-  8,
-  23,
-  27,
-  24,
-  25,
-  26,
-  28
+const sourceGroups = [
+  ['Displays', [1,0,9,13,2,14,3]],
+  ['Bildqualität', [12,15,16,17,18]],
+  ['Anschlüsse', [19,21,4,10]],
+  ['Grafikkarten', [6,5,20,22]],
+  ['Arbeitsplatz', [24,25,26,28]],
+  ['Preise', [7,8,23,27]],
+  ['Foto & Technik', [11,29,30,31]]
 ]
 
 const deals = [

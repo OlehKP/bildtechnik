@@ -45,4 +45,6 @@ Nach jedem Push auf `main` baut [GitHub Actions](https://github.com/OlehKP/bildt
 
 ## Quellen
 
+KI-Co-Autor ist ChatGPT (OpenAI). Die KI hat an der Struktur, den Erklärtexten und der Programmierung der interaktiven Modelle mitgearbeitet. Das Quellenverzeichnis steht auch im Sprechtext.
+
 Die letzte Folie und die Taste Q führen zu den Quellen. Das Foto vom Moraine Lake stammt von Justine Milton (CC0). Die Lizenztexte für Three.js, Inter und Manrope sind in der erzeugten HTML-Datei enthalten.

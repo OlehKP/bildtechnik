@@ -1,5 +1,7 @@
 ﻿Monitore, Displays & Grafikkarten
 Oleh und Illia · Sprechtext und Vorführhinweise
+KI-Co-Autor · ChatGPT (OpenAI)
+ChatGPT hat an den Erklärtexten, der Struktur und dem Code für die interaktiven 3D-Modelle mitgearbeitet.
 
 Pfeiltasten zum Blättern, N für Notizen, Q für Quellen, G für Übersicht, F für Vollbild.
 Zeitangaben einschließlich kurzer Vorführungen. Hinweise in Klammern nicht vorlesen.
@@ -88,7 +90,7 @@ Der PC berechnet Bilder, der Monitor aktualisiert die Anzeige. Eine Grafikkarte 
 16. Vom PC zum Monitor · 68 s
 
 Welches Kabel passt? VGA überträgt analoge Signale. Bei DVI gibt es verschiedene Varianten. Heute sind HDMI und DisplayPort weit verbreitet. USB-C beschreibt zunächst den Stecker. Für unser Beispiel müssen die Geräte und das Kabel auch Video unterstützen. Woher stammen die Bilddaten, die der Monitor empfängt?
-(Einen Stecker drehen, eine Buchse auswählen und das Bildsignal verfolgen.)
+(HDMI und DisplayPort drehen und die Form der Stecker vergleichen.)
 
 17. Die Grafikkarte · 95 s
 
@@ -132,8 +134,8 @@ Unsere Wahl für FALKE sind zwei gut einstellbare QHD-Monitore pro Person. So bl
 
 25. Quellen und Preise · 10 s
 
-Die Preise sind Beispiele aus Deutschland. Vor der Bestellung prüfen wir Angebot, Liefermenge, Versand und die Anschlüsse am konkreten PC.
-(Die einzelnen Angebotsdaten stehen bei den Quellen.)
+Hier findet ihr die Quellen zu den einzelnen Themen. Die Preise sind Beispiele aus Deutschland. Das Szenario bei FALKE ist ein Rechenbeispiel.
+(Die Quellen nach Thema zeigen. Mit Q lassen sich die Quellen der jeweiligen Folie öffnen.)
 
 KOSTENBLATT · Fallbeispiel FALKE
 10 vorhandene PCs mit passenden Kabeln. Geizhals DE, inkl. MwSt., ohne Versand und Montage. Das Budgetangebot stammt aus dem November.
@@ -155,3 +157,115 @@ https://geizhals.de/asus-dual-geforce-rtx-5060-oc-a3474748.html
 3.216,90 € pro Platz · 32.169,00 € für zehn Plätze
 
 Bei Luxus sind 240 Hz der Höchstwert je Monitor. Vor der Bestellung Preise, Liefermenge, Netzteil und den gleichzeitigen Betrieb der Bildausgänge prüfen.
+
+QUELLENVERZEICHNIS
+
+DISPLAYS
+
+LEIFIphysik · Die Bildröhre
+https://www.leifiphysik.de/elektrizitaetslehre/bewegte-ladungen-feldern/geschichte/roehrenfernseher
+
+EIZO · LCD und OLED
+https://www.eizo.com/library/basics/oled/
+
+EIZO · Schichten eines LCDs (PDF)
+https://www.eizo.com/prodeizo/media/contentassets/2022/01/28/BNeYJih_WP18-001.pdf#page=2
+
+DisplayModule · Ausrichtung der Flüssigkristalle
+https://www.displaymodule.com/blogs/knowledge/liquid-crystal-display-modes
+
+HP · Paneltypen und Blickwinkel
+https://www.hp.com/us-en/tech-takes/monitors/glossary/panel-types.html
+
+Universal Display · OLED-Schichten
+https://oled.com/oleds/
+
+RTINGS · Langzeittest zu Einbrenneffekten
+https://www.rtings.com/tv/learn/longevity-3-0
+
+BILDQUALITÄT
+
+EIZO · Blickwinkel und Bildqualität
+https://www.eizo.com/library/basics/difference_in_image_quality/
+
+EIZO · Pixeldichte und Skalierung
+https://www.eizo.com/library/basics/pixel_density_4k/
+
+HP · Bildrate, Hertz und Reaktionszeit
+https://www.hp.com/us-en/tech-takes/monitors/glossary/refresh-rate-response-time.html
+
+EIZO · Reaktionszeit und bewegte Bilder
+https://www.eizo.com/library/basics/response_time_figures/
+
+HP · Helligkeit und Farbumfang
+https://www.hp.com/us-en/tech-takes/monitors/glossary/color-hdr.html
+
+ANSCHLÜSSE
+
+Dell · Anschlüsse und Kabel
+https://www.dell.com/support/kbdoc/en-us/000143545/video-cables-and-their-capabilities
+
+EIZO · DVI und digitale Videoeingänge
+https://www.eizo.com/library/basics/modern-video-inputs/
+
+VESA · DisplayPort über USB-C
+https://www.displayport.org/displayport-over-usb-c/
+
+ASUS · Grafikausgänge und Monitor
+https://www.asus.com/de/support/faq/1015188/
+
+GRAFIKKARTEN
+
+Intel · Integrierte und separate Grafik
+https://www.intel.de/content/www/de/de/support/articles/000057824/graphics.html
+
+ASUS · PCIe und Grafikkarten
+https://www.asus.com/de/support/faq/1047391/
+
+Microsoft · Schritte der Bildberechnung
+https://learn.microsoft.com/en-us/windows-hardware/drivers/display/rendering-pipeline
+
+ASUS · Stromversorgung und Kühlung
+https://www.asus.com/microsite/2014/vga/gaming_graphics_cards/
+
+ARBEITSPLATZ
+
+ArbStättV · Anhang 6.1 bis 6.3, S. 17
+https://www.gesetze-im-internet.de/arbst_ttv_2004/ArbSt%C3%A4ttV.pdf#page=17
+
+Intel · UHD Graphics 770 im Core i5-14500
+https://www.intel.de/content/www/de/de/products/sku/236784/intel-core-i5-processor-14500-24m-cache-up-to-5-00-ghz/specifications.html
+
+Dell · P2725D, Datenblatt und Anschlüsse
+https://www.dell.com/de-de/shop/-/apd/-/p2725d_monitor/5M18J
+
+HP · Serie 5 Pro 527pq, technische Daten
+https://www.hp.com/de-de/shop/products/monitors/hp-serie-5-pro-527pq-27-zoll-qhd-9d9s0ut-abb
+
+PREISE
+
+Geizhals DE · HANNspree HL225HPB · 22.11.2026
+https://geizhals.de/hannspree-hl225hpb-a1679232.html
+
+Geizhals DE · Dell P2725D · 15.12.2026
+https://geizhals.de/dell-pro-27-plus-qhd-monitor-p2725d-210-brdl-a3435678.html
+
+Geizhals DE · GIGABYTE AORUS FO32U2P · 16.12.2026
+https://geizhals.de/gigabyte-aorus-fo32u2p-a3140772.html
+
+Geizhals DE · ASUS Dual GeForce RTX 5060 OC · 15.12.2026
+https://geizhals.de/asus-dual-geforce-rtx-5060-oc-a3474748.html
+
+FOTO & TECHNIK
+
+Foto · Justine Milton, Moraine Lake, Kanada (CC0 1.0)
+https://commons.wikimedia.org/wiki/File:Moraine_Lake_(Unsplash_xr5whzQaers).jpg
+
+Three.js · Bibliothek für die 3D-Modelle
+https://threejs.org/
+
+Fontsource · Schriftart Inter
+https://fontsource.org/fonts/inter
+
+Fontsource · Schriftart Manrope
+https://fontsource.org/fonts/manrope

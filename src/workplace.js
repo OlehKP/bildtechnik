@@ -511,6 +511,12 @@ function devClose(){
  $('#toSources6').onclick=()=>go(24)
 }
 function devLinks(){
- intro('Quellen und <em>Preise</em>','Das Fallbeispiel für FALKE basiert auf zehn vorhandenen PCs und passenden Kabeln. Die Preise stammen von Geizhals Deutschland und gelten pro Gerät, inklusive MwSt. und ohne Versand und Montage.',`<div class="shop6">${deals.map(([n,d,w,h,p,hz,v],i)=>`<div>${priceLink6(i)}<b>${currency(p)}</b><small>${variants24[i]} · ${d} · ${hz} Hz · ${v}</small></div>`).join('')}<div>${priceLink6(3)}<b>${currency(extraCard24[1])}</b><small>Luxus · Grafikkarte · ${extraCard24[2]}</small></div>${devRefs.slice(4).map(refLink).join('')}</div>`,`<div class="toolbar">${button6('sources6','Alle Quellen')}<button data-index="0">Zur Titelseite</button></div>`,parts('Vor der Bestellung','Wir prüfen Preis, Liefermenge, Bildausgänge und Netzteil. Der Budgetpreis ist ein älteres Vergleichsangebot.'))
- $('#sources6').onclick=()=>{modal('sources');$('dialog details').open=true;$('dialog details').scrollIntoView()}
+ intro('Quellen und <em>Preise</em>','Oleh und Illia',`<div class="shop6" id="referenceList" aria-live="polite"></div>`,choose('refTabs',sourceGroups.map(([name])=>name))+`<div class="toolbar">${button6('sources6','Alle Quellen')}<button data-index="0">Zur Titelseite</button></div>`,parts(aiCredit,aiRole))
+ $('#sources6').onclick=()=>modal('sources')
+ choices('refTabs',i=>{
+   const [name,ids]=sourceGroups[i]
+   const prices=name==='Preise'
+   const links=prices?deals.map(([,d,,,p,hz,v],n)=>`<div>${priceLink6(n)}<b>${currency(p)}</b><small>${variants24[n]} · ${d} · ${hz} Hz · ${v}</small></div>`).join('')+`<div>${priceLink6(3)}<b>${currency(extraCard24[1])}</b><small>Luxus · Grafikkarte · ${extraCard24[2]}</small></div>`:ids.map(refLink).join('')
+   $('#referenceList').innerHTML=`<h3>${name}</h3>${links}`+(prices?'<p>Geizhals Deutschland · Preise pro Gerät zum angegebenen Datum, inkl. MwSt., ohne Versand und Montage.</p>':'')
+ })
 }
