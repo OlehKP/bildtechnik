@@ -19,10 +19,28 @@ async function enterFullscreen(){
  const root=document.documentElement
  try{
    const request=root.requestFullscreen || root.webkitRequestFullscreen
-   if(request)await request.call(root)
+   if(!request)throw new Error('Fullscreen unavailable')
+   await request.call(root)
  }catch{
-   // The slides remain usable in browsers that disallow fullscreen.
+   const hint=$('#fullHint')
+   hint.hidden=false
+   clearTimeout(hintTimer)
+   hintTimer=setTimeout(()=>{hint.hidden=true},5000)
  }
+}
+let hintTimer
+function syncFullscreen(){
+ const button=$('#presentationFull'), active=!!fullscreen()
+ button.title=button.ariaLabel=active?'Vollbild verlassen (F)':'Vollbild (F)'
+ button.setAttribute('aria-pressed',String(active))
+ button.innerHTML=active?ico('exit',20):ico('full',20)+'<span>Vollbild</span>'
+ if(active)$('#fullHint').hidden=true
+}
+function toggleFullscreen(){
+ if(!started)return
+ if(!fullscreen())return enterFullscreen()
+ const exit=document.exitFullscreen || document.webkitExitFullscreen
+ exit?.call(document)?.catch(syncFullscreen)
 }
 function startPresentation(){
  if(started)return
@@ -37,6 +55,11 @@ const btn=(id,k,label,show=true)=>`<button id="${id}" title="${label}" aria-labe
 function stepBy(v){return slides[ordinal(page)-1+v]}
 function rails(){
  $('footer').innerHTML=`<div id="num"></div><div class="rail">${slides.map((i,n)=>`<button data-index="${i}" aria-label="${n+1}. ${topics[i]}" title="${topics[i]}"></button>`).join('')}</div>${btn('prev','prev','Zurück',false)}${btn('next','next','Weiter',false)}`
+ $('#prev').insertAdjacentHTML('beforebegin','<span id="fullHint" role="status" hidden>Vollbild ist hier gesperrt. Bitte im Browser öffnen oder F11 verwenden.</span><button id="presentationFull" aria-keyshortcuts="F"></button>')
+ $('#presentationFull').onclick=toggleFullscreen
+ document.addEventListener('fullscreenchange',syncFullscreen)
+ document.addEventListener('webkitfullscreenchange',syncFullscreen)
+ syncFullscreen()
  $('#prev').onclick=()=>go(stepBy(-1));$('#next').onclick=()=>go(stepBy(1))
 }
 rails()
@@ -62,12 +85,7 @@ document.onkeydown=e=>{
  let k=e.key.toLowerCase()
  if(['n','q','g'].includes(k)){let v={n:'notes',q:'sources',g:'menu'}[k];if(dlg.open&&menu===v)dlg.close();else modal(v);return}
  if(dlg.open&&menu!=='notes')return
- if(k==='f'&&!e.repeat){
-   if(fullscreen()){
-     const exit=document.exitFullscreen || document.webkitExitFullscreen
-     exit?.call(document)?.catch(()=>{})
-   }else enterFullscreen()
- }
+ if((k==='f'||e.code==='KeyF')&&!e.repeat)toggleFullscreen()
  if(k==='home')go(0);if(k==='end')go(slides.at(-1))
  if(k==='arrowleft'||k==='pageup')go(stepBy(-1))
  if(k==='arrowright'||k==='pagedown'||(k===' '&&!e.target.closest('button,summary,a'))){e.preventDefault();go(stepBy(1))}

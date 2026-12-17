@@ -53,6 +53,7 @@ article>.primary,article>.outline,.stepper,.tabs,.sliders{margin-top:clamp(18px,
 .ground{position:absolute;left:8%;top:85%;height:15%;width:92%;background:radial-gradient(ellipse,#9678ff4d,transparent 65%);filter:blur(11px)}
 .hero .monitor,.hero .card{position:absolute;display:block;pointer-events:none}
 footer[hidden]{display:none}
+#fullHint{position:absolute;right:0;bottom:100%;max-width:min(100%,32rem);border:1px solid var(--line);border-radius:.7rem;padding:.7rem 1rem;font-size:1rem;background:#1a192c;color:var(--text)}
 .hero img{width:100%;display:block;filter:drop-shadow(0 26px 20px #0009)}
 .monitor{width:91%;right:-2.7%;top:-10%;animation:hovering 8s ease-in-out infinite}
 .card{width:59%;left:0;bottom:-6%;animation:hovering 7s ease-in-out infinite -3s;clip-path:polygon(2% 36%,85% 4%,98% 17%,98% 76%,12% 100%,2% 91%)}
@@ -187,7 +188,13 @@ table{font-size:3.28cqw}td,th{padding:.95em .4em}
 .gpu .tag:nth-child(4):before{height:23.6cqw}.gpu .tag:nth-child(4):after{top:calc(100% + 23.6cqw)}
 @media(max-width:900px),(max-height:600px){.p0{overflow:auto hidden;overflow-y:auto;overflow-x:hidden}.cover{padding-block:1.55vh}.lcd .tag{font-size:2.86cqw}}
 @media(min-width:901px) and (max-height:680px){.hero{width:min(54vw,83vh)}.cover{padding-block:1vh}}
-@media(min-width:901px) and (min-aspect-ratio:19/10){.visual{max-width:95vh;justify-self:center}h2{font-size:6.4vh}.eyebrow{margin-bottom:1.8vh}}
+/* Centered inline-size containers need a definite width on wide windows. */
+@media(min-width:901px) and (min-aspect-ratio:19/10){.visual{width:100%;max-width:95vh;justify-self:center}h2{font-size:6.4vh}.eyebrow{margin-bottom:1.8vh}}
+@media(min-width:721px){
+ #presentationFull[aria-pressed=false]{width:auto;aspect-ratio:auto;height:clamp(42px,3.5vw,68px);padding:0 1em;border-radius:99px;font-size:clamp(1rem,1.08vw,1.35rem)}
+}
+@media(max-width:720px){#presentationFull span{display:none}}
+@media(max-width:370px){footer{gap:.3rem}.rail{margin:0}}
 @media(max-width:720px){.p0{overflow-y:auto}.cover{padding-block:3.5vh}}
 @media(min-width:901px) and (min-height:600px){.hero{width:min(55vw,82vh)}}
 
@@ -4947,10 +4954,28 @@ async function enterFullscreen(){
  const root=document.documentElement
  try{
    const request=root.requestFullscreen || root.webkitRequestFullscreen
-   if(request)await request.call(root)
+   if(!request)throw new Error('Fullscreen unavailable')
+   await request.call(root)
  }catch{
-   // The slides remain usable in browsers that disallow fullscreen.
+   const hint=$('#fullHint')
+   hint.hidden=false
+   clearTimeout(hintTimer)
+   hintTimer=setTimeout(()=>{hint.hidden=true},5000)
  }
+}
+let hintTimer
+function syncFullscreen(){
+ const button=$('#presentationFull'), active=!!fullscreen()
+ button.title=button.ariaLabel=active?'Vollbild verlassen (F)':'Vollbild (F)'
+ button.setAttribute('aria-pressed',String(active))
+ button.innerHTML=active?ico('exit',20):ico('full',20)+'<span>Vollbild</span>'
+ if(active)$('#fullHint').hidden=true
+}
+function toggleFullscreen(){
+ if(!started)return
+ if(!fullscreen())return enterFullscreen()
+ const exit=document.exitFullscreen || document.webkitExitFullscreen
+ exit?.call(document)?.catch(syncFullscreen)
 }
 function startPresentation(){
  if(started)return
@@ -4965,6 +4990,11 @@ const btn=(id,k,label,show=true)=>`<button id="${id}" title="${label}" aria-labe
 function stepBy(v){return slides[ordinal(page)-1+v]}
 function rails(){
  $('footer').innerHTML=`<div id="num"></div><div class="rail">${slides.map((i,n)=>`<button data-index="${i}" aria-label="${n+1}. ${topics[i]}" title="${topics[i]}"></button>`).join('')}</div>${btn('prev','prev','Zurück',false)}${btn('next','next','Weiter',false)}`
+ $('#prev').insertAdjacentHTML('beforebegin','<span id="fullHint" role="status" hidden>Vollbild ist hier gesperrt. Bitte im Browser öffnen oder F11 verwenden.</span><button id="presentationFull" aria-keyshortcuts="F"></button>')
+ $('#presentationFull').onclick=toggleFullscreen
+ document.addEventListener('fullscreenchange',syncFullscreen)
+ document.addEventListener('webkitfullscreenchange',syncFullscreen)
+ syncFullscreen()
  $('#prev').onclick=()=>go(stepBy(-1));$('#next').onclick=()=>go(stepBy(1))
 }
 rails()
@@ -4990,12 +5020,7 @@ document.onkeydown=e=>{
  let k=e.key.toLowerCase()
  if(['n','q','g'].includes(k)){let v={n:'notes',q:'sources',g:'menu'}[k];if(dlg.open&&menu===v)dlg.close();else modal(v);return}
  if(dlg.open&&menu!=='notes')return
- if(k==='f'&&!e.repeat){
-   if(fullscreen()){
-     const exit=document.exitFullscreen || document.webkitExitFullscreen
-     exit?.call(document)?.catch(()=>{})
-   }else enterFullscreen()
- }
+ if((k==='f'||e.code==='KeyF')&&!e.repeat)toggleFullscreen()
  if(k==='home')go(0);if(k==='end')go(slides.at(-1))
  if(k==='arrowleft'||k==='pageup')go(stepBy(-1))
  if(k==='arrowright'||k==='pagedown'||(k===' '&&!e.target.closest('button,summary,a'))){e.preventDefault();go(stepBy(1))}

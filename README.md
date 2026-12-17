@@ -13,7 +13,7 @@ Interaktive Präsentation von Oleh und Illia mit 25 Folien. Die 3D-Modelle zeige
 | G | Übersicht |
 | N | Notizen |
 | Q | Quellen |
-| F | Vollbild |
+| F | Vollbild ein- oder ausschalten. Alternativ die Vollbildtaste neben den Folienpfeilen verwenden. |
 | Esc | Dialog schließen |
 
 Auch ein Link mit `#19` öffnet zuerst die Titelseite. Nach dem Start erscheint die gewünschte Folie. Ohne Foliennummer beginnt der Vortrag mit der Gliederung.
