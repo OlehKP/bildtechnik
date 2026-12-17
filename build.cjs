@@ -29,7 +29,7 @@ ${read('src/style.css')}</style>
 </head>
 <body>
 <main id="stage"></main>
-<footer></footer>
+<footer hidden></footer>
 <dialog></dialog>
 <script>${code}</script>
 <!--

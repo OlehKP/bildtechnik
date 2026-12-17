@@ -4,7 +4,7 @@ Interaktive Präsentation von Oleh und Illia mit 25 Folien. Die 3D-Modelle zeige
 
 ## Präsentieren
 
-Die Datei [index.html](index.html) herunterladen und in einem aktuellen Browser öffnen. Bilder, Schriftarten und 3D-Modelle sind eingebettet. Für bewegliche Modelle wird WebGL 2 benötigt. Der [Sprechtext](Sprechtext.txt) enthält die Vorführhinweise und die Beispielrechnung.
+[Präsentation öffnen](https://bildweg-pixelstudio-2612.falke-4518.chatgpt.site/) und **Präsentation starten** anklicken. Die Präsentation wechselt dann, sofern der Browser es erlaubt, in den Vollbildmodus. Für die Offline-Fassung [index.html](index.html) herunterladen. Bilder, Schriftarten und 3D-Modelle sind eingebettet. Für bewegliche Modelle wird WebGL 2 benötigt. Der [Sprechtext](Sprechtext.txt) enthält die Vorführhinweise und die Beispielrechnung.
 
 | Taste | Funktion |
 | --- | --- |
@@ -16,7 +16,7 @@ Die Datei [index.html](index.html) herunterladen und in einem aktuellen Browser 
 | F | Vollbild |
 | Esc | Dialog schließen |
 
-Ein Link mit `#19` springt direkt zur Grafik im PC. Die Foliennummern sind in der Online- und Offline-Fassung identisch.
+Auch ein Link mit `#19` öffnet zuerst die Titelseite. Nach dem Start erscheint die gewünschte Folie. Ohne Foliennummer beginnt der Vortrag mit der Gliederung.
 
 ## Bearbeiten
 
@@ -37,7 +37,11 @@ Die Ausgabe besteht aus `index.html` und `Sprechtext.txt`. Beide Dateien nach Ä
 - `src/start.js` legt die Reihenfolge der Folien und die Sprungziele fest.
 - `src/style.css` und `assets/` enthalten Gestaltung, Foto und Ersatzansichten.
 
-Die Veröffentlichung der Datei `index.html` auf der [Präsentationswebsite](https://bildweg-pixelstudio-2612.falke-4518.chatgpt.site/) erfolgt separat. Ein Push zu GitHub aktualisiert diese Website nicht automatisch.
+## Automatische Veröffentlichung
+
+Vor der Bearbeitung mit `git pull --ff-only origin main` synchronisieren. Die Quelldateien unter `src/` bearbeiten. Nur direkt in der generierten HTML-Datei vorgenommene Änderungen gehen beim nächsten Build verloren.
+
+Nach jedem Push auf `main` baut [GitHub Actions](https://github.com/OlehKP/bildtechnik/actions/workflows/publish.yml) die Präsentation neu. Der Workflow prüft die Datei, signiert die Veröffentlichung und vergleicht die [aktive Version](https://bildweg-pixelstudio-2612.falke-4518.chatgpt.site/revision) mit dem Commit. Nach einem erfolgreichen Lauf die Website neu laden. Änderungen an anderen Branches erscheinen erst nach dem Zusammenführen mit `main`.
 
 ## Quellen
 

@@ -10,6 +10,28 @@ layers:'<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
 source:'<path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/>',repeat:'<path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>',
 }[k]}</svg>`
 let page=0,frame,menu='',cleanup=()=>{},count=1
+let started=false, startAt=1
+function fullscreen(){
+ return document.fullscreenElement || document.webkitFullscreenElement
+}
+async function enterFullscreen(){
+ if(fullscreen())return
+ const root=document.documentElement
+ try{
+   const request=root.requestFullscreen || root.webkitRequestFullscreen
+   if(request)await request.call(root)
+ }catch{
+   // The slides remain usable in browsers that disallow fullscreen.
+ }
+}
+function startPresentation(){
+ if(started)return
+ // Request fullscreen during the button's activation, before switching slides.
+ enterFullscreen()
+ started=true
+ go(startAt)
+ startAt=1
+}
 const slides=topics.map((_,i)=>i), ordinal=i=>i+1
 const btn=(id,k,label,show=true)=>`<button id="${id}" title="${label}" aria-label="${label}">${ico(k,20)}${show?'<span>'+label+'</span>':''}</button>`
 function stepBy(v){return slides[ordinal(page)-1+v]}
@@ -35,11 +57,17 @@ function refLink(i){return `<a target="_blank" rel="noopener" href="${refs[i][1]
 dlg.onclick=e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.x||e.clientX>r.right||e.clientY<r.y||e.clientY>r.bottom)dlg.close()}}
 document.addEventListener('click',e=>{let b=e.target.closest('[data-index]');if(b){dlg.close();go(+b.dataset.index)}})
 document.onkeydown=e=>{
+ if(!started)return
  if(e.target.closest('.orbit')&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return; if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,select,textarea'))return
  let k=e.key.toLowerCase()
  if(['n','q','g'].includes(k)){let v={n:'notes',q:'sources',g:'menu'}[k];if(dlg.open&&menu===v)dlg.close();else modal(v);return}
  if(dlg.open&&menu!=='notes')return
- if(k==='f'){const action=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();action?.catch(()=>{})}
+ if(k==='f'&&!e.repeat){
+   if(fullscreen()){
+     const exit=document.exitFullscreen || document.webkitExitFullscreen
+     exit?.call(document)?.catch(()=>{})
+   }else enterFullscreen()
+ }
  if(k==='home')go(0);if(k==='end')go(slides.at(-1))
  if(k==='arrowleft'||k==='pageup')go(stepBy(-1))
  if(k==='arrowright'||k==='pagedown'||(k===' '&&!e.target.closest('button,summary,a'))){e.preventDefault();go(stepBy(1))}
@@ -48,9 +76,15 @@ let touch
 stage.ontouchstart=e=>{touch=e.target.closest('input,select,button,canvas,.orbit,.viewer3d')?null:e.touches[0]}
 stage.ontouchend=e=>{if(touch){let x=e.changedTouches[0].clientX-touch.clientX;if(Math.abs(x)>75&&Math.abs(x)>Math.abs(e.changedTouches[0].clientY-touch.clientY)*2)go(stepBy(-Math.sign(x)))}}
 function go(i,opened=false){
- if(!topics[i])return;
+ if(!topics[i]||(!started&&i!==0))return
+ if(i===0){
+   started=false
+   if(dlg.open)dlg.close()
+ }
+ $('footer').hidden=!started
+ touch=null
  cleanup();cleanup=()=>{};if(i<19||i>23)loseStation();cancelAnimationFrame(frame);page=i
- history.replaceState(null,'','#'+(i+1))
+ if(started || startAt===1)history.replaceState(null,'','#'+(i+1))
  $('#num').innerHTML=pad(ordinal(i))+' <span>/ '+slides.length+'</span>'
  $('#prev').disabled=i===0;$('#next').disabled=i===slides.at(-1)
  $$('.rail button').forEach((el,j)=>{el.className=j===ordinal(i)-1?'current':j<ordinal(i)-1?'done':'';el.setAttribute('aria-current',j===ordinal(i)-1?'step':'false')})
@@ -66,9 +100,9 @@ const tabs=names=>'<div class="tabs">'+names.map((n,i)=>`<button data-tab="${i}"
 function bind(cb,i=0){let a=$$('[data-tab]');function choose(j){a.forEach((b,k)=>b.setAttribute('aria-pressed',j===k));cb(j)}a.forEach((b,k)=>b.onclick=()=>choose(k));choose(i)}
 function info(title,body){$('#info').innerHTML=`<h3>${title}</h3><p>${body}</p>`}
 function cover(){
-stage.innerHTML=`<section class="cover"><article><div class="eyebrow">Hardware am Arbeitsplatz-PC</div><h1>Monitore,<br>Displays &amp;<br><em>Grafikkarten</em></h1><p>Oleh und Illia</p><div class="starters"><button class="primary" id="startPresentation">${ico("play",17)}Präsentation starten</button></div></article><div class="hero"><div class="ground"></div><button class="monitor" aria-label="LCD zerlegen" title="LCD zerlegen"><img src="${img.screen}" alt=""></button><button class="card" title="Grafikkarte zerlegen" aria-label="Grafikkarte zerlegen"><img src="${img.card}" alt=""></button></div></section>`
-$('#startPresentation').onclick=()=>go(1);cleanup=window.presentGPU($('.card'),true)
- $('.monitor').onclick=()=>go(6,true);$('.card').onclick=()=>go(16,true)
+stage.innerHTML=`<section class="cover"><article><div class="eyebrow">Hardware am Arbeitsplatz-PC</div><h1>Monitore,<br>Displays &amp;<br><em>Grafikkarten</em></h1><p>Oleh und Illia</p><div class="starters"><button class="primary" id="startPresentation">${ico("play",17)}Präsentation starten</button></div></article><div class="hero" aria-hidden="true"><div class="ground"></div><div class="monitor"><img src="${img.screen}" alt=""></div><div class="card"><img src="${img.card}" alt=""></div></div></section>`
+ $('#startPresentation').onclick=startPresentation
+ cleanup=window.presentGPU($('.card'),true)
 }
 
 const photo=window.lessonPhoto,still=(g,i=-1)=>img['still'+g+'_'+i],motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
